@@ -8,10 +8,10 @@ con una copia robocopy). Commit e push restano dell'utente.
 Struttura:
 
 - `docs/` — **il sito pubblicato** (GitHub Pages: `main`, cartella
-  `/docs`): `index.html`, `.nojekyll`, `covers/`, `banners/`. Si genera,
+  `/docs`): `index.html`, `.nojekyll`, `covers/`, `banners/`, `hero.jpg`, `og.jpg`. Si genera,
   non si modifica a mano;
 - radice — strumenti e dati: `build.py`, `make_covers.py`,
-  `make_banners.py`, `make_forum_blocks.py`, `template.html`, `mods.json`,
+  `make_banners.py`, `make_hero.py`, `make_forum_blocks.py`, `template.html`, `mods.json`,
   `covers.json`, `banners.json`, `you-may-also-like.json`, `art/`;
 - solo locali (`.gitignore`): `sources/` (copie delle sorgenti delle
   copertine, ~84 MB), `prove/`, `forum-blocks.html`.
@@ -124,6 +124,22 @@ rinomino `JNSQKerbin` → `Kerbin` (righe vere di `JNSQ-Reborn/Bodies/Kerbin.cfg
 generato da `art/make_stocknames_diff.py` in `art/StockNames-diff.png`.
 KSO: screenshot intero di Taranis con la finestra dei risultati
 ingrandita (tenuta così dall'utente il 2026-12-20).
+
+## Testata e anteprima dei link
+
+`make_hero.py` ricava da uno screenshot dell'install reale (copia in
+`sources/hero-shuttle-dawn.png`; origine e tagli nel dizionario `HERO`
+dello script):
+
+- `docs/hero.jpg` (2400x600, senza testo): sfondo della testata; titolo e
+  sottotitolo sono HTML, sopra due sfumature del template (scura a sinistra,
+  verso il fondo pagina in basso); su mobile l'immagine si sposta a destra;
+- `docs/og.jpg` (1200x630, con titolo): anteprima dei link condivisi
+  (`og:image`, `twitter:card`).
+
+Scelta dell'utente del 2026-12-21: alba vista dalla cabina dello shuttle
+(screenshot1 del 2026-12-21). Per cambiarla: nuova copia in `sources/`,
+`HERO` aggiornato, `make_hero.py`, poi `build.py`.
 
 ## Banner del forum
 

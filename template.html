@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{TITLE}}</title>
 <meta name="description" content="{{TAGLINE}}: {{COUNT}} mods with forum threads, downloads and CKAN status.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{TAGLINE}}: {{COUNT}} mods with forum threads, downloads and CKAN status.">
+<meta property="og:url" content="https://{{OWNER_LOWER}}.github.io/">
+<meta property="og:image" content="https://{{OWNER_LOWER}}.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root {
     --bg: #0c1220; --bg2: #121a2c; --card: #172036; --line: #26314d;
@@ -29,9 +37,24 @@
   a { color: var(--accent2); text-decoration: none; }
   a:hover { text-decoration: underline; }
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
-  header { padding: 48px 0 20px; }
-  header h1 { margin: 0; font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.01em; }
-  header p { margin: 6px 0 0; color: var(--muted); }
+  /* Header: in-game screenshot (hero.jpg, no text), darkened on the left for the title and faded
+     into the page below; text stays light in both themes because the picture is always dark. */
+  header.hero {
+    min-height: clamp(220px, 25vw, 400px); display: flex; align-items: center;
+    background:
+      linear-gradient(to bottom, transparent 55%, var(--bg) 100%),
+      linear-gradient(to right, rgba(12, 18, 32, 0.88) 0%, rgba(12, 18, 32, 0.45) 40%, rgba(12, 18, 32, 0) 65%),
+      #0c1220 url("hero.jpg") 70% center / cover no-repeat;
+  }
+  header.hero .wrap { width: 100%; padding-top: 24px; padding-bottom: 24px; }
+  header h1 { margin: 0; font-size: clamp(28px, 4.2vw, 48px); letter-spacing: -0.01em; color: #e6e9f2;
+              text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6); }
+  header p { margin: 6px 0 0; color: #c3cad9; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7); }
+  header p a { color: #8fd0ff; }
+  @media (max-width: 640px) {
+    header.hero { background-position: 78% center; }
+    header.hero .wrap { padding-top: 40px; padding-bottom: 40px; }
+  }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 8px;
              position: sticky; top: 0; padding: 12px 0; z-index: 2;
              background: linear-gradient(var(--bg) 70%, transparent); }
@@ -75,11 +98,13 @@
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
+  <header class="hero">
+    <div class="wrap">
       <h1>{{TITLE}}</h1>
       <p>{{TAGLINE}} · {{COUNT}} mods · <a href="https://github.com/{{OWNER}}">github.com/{{OWNER}}</a></p>
-    </header>
+    </div>
+  </header>
+  <div class="wrap">
 
     <div class="filters" role="toolbar" aria-label="Filter by category">
         {{CHIPS}}

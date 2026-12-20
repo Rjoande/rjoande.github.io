@@ -151,6 +151,7 @@ def build_page(data, infos, ckans):
     return (template
             .replace("{{TITLE}}", esc(data["title"]))
             .replace("{{TAGLINE}}", esc(data["tagline"]))
+            .replace("{{OWNER_LOWER}}", esc(data["owner"].lower()))
             .replace("{{OWNER}}", esc(data["owner"]))
             .replace("{{COUNT}}", str(len(data["mods"])))
             .replace("{{CKAN_COUNT}}", str(sum(1 for v in ckans.values() if v == "yes")))
