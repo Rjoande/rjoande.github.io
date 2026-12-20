@@ -13,7 +13,7 @@
     "elk":                    {"source": "elk.jpg", "origin": "ELK/assets/Elk2.jpg", "center": [0.5, 0.35]},
     "approach-autopilot":     {"source": "apr-carrello.png", "origin": "ApproachAutopilot/notes/repertorio/install-reale/20261213/14-002107-finale-carrello-senza-interfaccia.png", "center": [0.5, 0.5], "overlays": [{"source": "apr-gui.png", "origin": "ApproachAutopilot/notes/repertorio/install-reale/20261213/15-002115-minimums.png", "crop": [351, 112, 771, 743], "box": [0.04, 0.08, 0.27]}]},
     "fps-throttle":           {"source": "fps-throttle.jpg", "origin": "FPS-Throttle/notes/forum/real-reentry.jpg", "center": [0.5, 0.5]},
-    "nasa-countdown":         {"source": "art-nasa-countdown.jpeg", "origin": "_mods-hub/art/NCD.jpeg"},
+    "nasa-countdown":         {"source": "art-nasa-countdown-2.jpeg", "origin": "_mods-hub/art/NCD (2).jpeg"},
     "kso":                    {"source": "kso-taranis.png", "origin": "000_Testbed/archivio/KerbalScienceOverhaul-20261130-01/risposta/screenshot/KerbalScienceOverhaul-20261130-01-S1-p9-taranis-high.png", "crop": [500, 350, 2800, 1500], "overlays": [{"source": "kso-results.png", "origin": "000_Testbed/archivio/KerbalScienceOverhaul-20261130-01/risposta/screenshot/KerbalScienceOverhaul-20261130-01-S1-p9-taranis-high.png", "crop": [1608, 865, 2235, 1292], "box": [0.34, 0.3, 0.42]}]},
     "jnsq-stocknames":        {"source": "art-jnsq-stocknames.png", "origin": "_mods-hub/art/StockNames-diff.png"},
     "realbattery":            {"source": "art-realbattery.jpeg", "origin": "_mods-hub/art/RB.jpeg", "overlays": [{"source": "rb-mfd.jpg", "origin": "MFD-Extension/notes/archive/screenshots/KSPTransfer/MFD/20260902234456_1.jpg", "crop": [470, 690, 1650, 1330], "box": [0.615, 0.24, 0.36]}]}
