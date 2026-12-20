@@ -1,0 +1,5 @@
+# Local only (see README): cover source copies, trials, generated paste page
+sources/
+prove/
+forum-blocks.html
+__pycache__/
