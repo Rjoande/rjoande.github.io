@@ -5,6 +5,8 @@
 docs/hero.jpg  2400x600 (4:1), no text: the page draws title and tagline over it in HTML,
                with the gradients in template.html (dark on the left, fade into the page below).
 docs/og.jpg    1200x630 preview for shared links (og:image), with the title drawn in.
+art/forum-profile-cover.jpg  1920x480 (4:1), same band, no text or gradients: cover photo of the
+               user's KSP forum profile (uploaded by hand, not published by Pages).
 Source: sources/<HERO["source"]>, a copy of a screenshot from the real install (origin below).
 """
 from pathlib import Path
@@ -56,7 +58,9 @@ def main():
     crop(src, HERO["band"]).resize((2400, 600), Image.LANCZOS).save(
         HERE / "docs" / "hero.jpg", quality=82, optimize=True, progressive=True)
     og_image(src, data).save(HERE / "docs" / "og.jpg", quality=85, optimize=True)
-    print("Written docs/hero.jpg (2400x600) and docs/og.jpg (1200x630)")
+    crop(src, HERO["band"]).resize((1920, 480), Image.LANCZOS).save(
+        HERE / "art" / "forum-profile-cover.jpg", quality=80, optimize=True, progressive=True)
+    print("Written docs/hero.jpg (2400x600), docs/og.jpg (1200x630), art/forum-profile-cover.jpg (1920x480)")
 
 
 if __name__ == "__main__":
