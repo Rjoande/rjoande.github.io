@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rjoande&#x27;s KSP mods</title>
+<meta name="description" content="Free mods for Kerbal Space Program 1.12.x: 15 mods with forum threads, downloads and CKAN status.">
+<style>
+  :root {
+    --bg: #0c1220; --bg2: #121a2c; --card: #172036; --line: #26314d;
+    --text: #e6e9f2; --muted: #9aa4bd; --accent: #f2a541; --accent2: #6cc4ff;
+    --ok: #57c98a; --warn: #e3b448;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f4f6fb; --bg2: #e9edf6; --card: #ffffff; --line: #d9dfec;
+      --text: #172036; --muted: #5a6680; --accent: #c4720b; --accent2: #1f6fb2;
+      --ok: #23874f; --warn: #946a00;
+      color-scheme: light;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: radial-gradient(1200px 600px at 80% -10%, var(--bg2), var(--bg));
+    background-attachment: fixed; color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--accent2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 48px 0 20px; }
+  header h1 { margin: 0; font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.01em; }
+  header p { margin: 6px 0 0; color: var(--muted); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 8px;
+             position: sticky; top: 0; padding: 12px 0; z-index: 2;
+             background: linear-gradient(var(--bg) 70%, transparent); }
+  .chip { border: 1px solid var(--line); background: var(--card); color: var(--text);
+          border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+  .chip span { color: var(--muted); margin-left: 4px; }
+  .chip.on { border-color: var(--accent); color: var(--accent); }
+  .chip:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+  .toggle[aria-pressed="true"] { border-color: var(--ok); color: var(--ok); }
+  .toggle[aria-pressed="true"]::before { content: "\2713  "; }
+  .empty { color: var(--muted); margin: 32px 0; }
+  .group { margin: 28px 0 40px; }
+  .group h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em;
+              color: var(--muted); margin: 0 0 14px; border-bottom: 1px solid var(--line);
+              padding-bottom: 8px; }
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+          overflow: hidden; display: flex; flex-direction: column;
+          transition: transform .15s ease, border-color .15s ease; }
+  .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .visual { display: block; aspect-ratio: 2 / 1; background: var(--bg2); }
+  .visual img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .nobanner { display: flex; height: 100%; align-items: center; justify-content: center;
+              padding: 12px; text-align: center; font-weight: 600; color: var(--accent); }
+  .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .body h3 { margin: 0; font-size: 18px; }
+  .body h3 a { color: var(--text); }
+  .body p { margin: 0; color: var(--muted); font-size: 14.5px; flex: 1; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge { font-size: 12px; padding: 1px 8px; border-radius: 6px; border: 1px solid var(--line); }
+  .badge.ver { color: var(--text); }
+  .badge.beta { color: var(--warn); border-color: var(--warn); }
+  .badge.ckan { color: var(--ok); border-color: var(--ok); }
+  .badge.soon { color: var(--muted); border-style: dashed; }
+  .meta { font-size: 12.5px; color: var(--muted); min-height: 1em; }
+  .links { display: flex; gap: 14px; font-size: 14px; padding-top: 6px; border-top: 1px solid var(--line); }
+  footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top: 1px solid var(--line); }
+  footer p { margin: 6px 0; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Rjoande&#x27;s KSP mods</h1>
+      <p>Free mods for Kerbal Space Program 1.12.x · 15 mods · <a href="https://github.com/Rjoande">github.com/Rjoande</a></p>
+    </header>
+
+    <div class="filters" role="toolbar" aria-label="Filter by category">
+        <button class="chip on" data-filter="all">All</button>
+        <button class="chip" data-filter="science">Science &amp; career <span>4</span></button>
+        <button class="chip" data-filter="cockpit">Cockpits &amp; avionics <span>4</span></button>
+        <button class="chip" data-filter="controls">Controls &amp; flight <span>4</span></button>
+        <button class="chip" data-filter="systems">Systems &amp; tools <span>3</span></button>
+        <button class="chip toggle" id="ckan-only" aria-pressed="false"
+                title="Show only mods installable with CKAN">On CKAN only <span>10</span></button>
+    </div>
+
+    <section class="group" data-group="science">
+      <h2>Science &amp; career</h2>
+      <div class="grid">
+      <article class="card" data-group="science" data-repo="KerbalScienceOverhaul" data-ckan="yes">
+        <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/230013-*"><img src="covers/kso.jpg" alt="Kerbal Science Overhaul banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
+        <div class="body">
+          <h3><a href="https://forum.kerbalspaceprogram.com/topic/230013-*">Kerbal Science Overhaul</a></h3>
+          <div class="badges"><span class="badge ver" data-ver>v1.3.2</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
+          <p>Refactored and localized science content for Kerbal Space Program.</p>
+          <div class="meta"><span data-date>Updated 2026-12-02</span> · <span>MIT</span></div>
+          <nav class="links">
+            <a href="https://forum.kerbalspaceprogram.com/topic/230013-*">Forum thread</a>
+            <a href="https://github.com/Rjoande/KerbalScienceOverhaul">GitHub</a>
+            <a href="https://github.com/Rjoande/KerbalScienceOverhaul/releases/tag/v1.3.2">Download</a>
+          </nav>
+        </div>
+      </article>
+      <article class="card" data-group="science" data-repo="TimeForScience" data-ckan="yes">
+        <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/231557-*"><img src="covers/timeforscience.jpg" alt="Time for Science! banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
+        <div class="body">
+          <h3><a href="https://forum.kerbalspaceprogram.com/topic/231557-*">Time for Science!</a></h3>
+          <div class="badges"><span class="badge ver" data-ver>v0.3.0</span><span class="badge beta" data-beta>beta</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
+          <p>Science experiments take real time to complete, proportional to the science they yield.</p>
+          <div class="meta"><span data-date>Updated 2026-12-12</span> · <span>MIT</span></div>
+          <nav class="links">
+            <a href="https://forum.kerbalspaceprogram.com/topic/231557-*">Forum thread</a>
+            <a href="https://github.com/Rjoande/TimeForScience">GitHub</a>
+            <a href="https://github.com/Rjoande/TimeForScience/releases/tag/v0.3.0">Download</a>
+          </nav>
+        </div>
+      </article>
+      <article class="card" data-group="science" data-repo="KSPedia-for-JNSQ" data-ckan="pending">
+        <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/229323-*"><img src="covers/kspedia-jnsq.jpg" alt="KSPedia for JNSQ/GEP banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
+        <div class="body">
+          <h3><a href="https://forum.kerbalspaceprogram.com/topic/229323-*">KSPedia for JNSQ/GEP</a></h3>
+          <div class="badges"><span class="badge ver" data-ver>v1.2.1</span><span class="badge soon" title="CKAN listing in review">CKAN soon</span></div>
+          <p>In-game reference pages for JNSQ and GEP: Delta-V map, PlanetWiki and antenna distances.</p>
+          <div class="meta"><span data-date>Updated 2026-12-19</span> · <span>CC BY-NC-ND 4.0</span></div>
+          <nav class="links">
+            <a href="https://forum.kerbalspaceprogram.com/topic/229323-*">Forum thread</a>
+            <a href="https://github.com/Rjoande/KSPedia-for-JNSQ">GitHub</a>
+            <a href="https://github.com/Rjoande/KSPedia-for-JNSQ/releases/tag/v1.2.1">Download</a>
+          </nav>
+        </div>
+      </article>
+      <article class="card" data-group="science" data-repo="ContractPack-StationDecommission" data-ckan="pending">
+        <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/232360-*"><img src="covers/station-decommission.jpg" alt="Contract Pack: Station Decommission banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
+        <div class="body">
+          <h3><a href="https://forum.kerbalspaceprogram.com/topic/232360-*">Contract Pack: Station Decommission</a></h3>
+          <div class="badges"><span class="badge ver" data-ver>v1.0.0</span><span class="badge soon" title="CKAN listing in review">CKAN soon</span></div>
+          <p>Add-on for Bases and Stations: evacuate and deorbit stations that have been in orbit for over a Kerbin year.</p>
+          <div class="meta"><span data-date>Updated 2026-12-02</span> · <span>MIT</span></div>
+          <nav class="links">
+            <a href="https://forum.kerbalspaceprogram.com/topic/232360-*">Forum thread</a>
+            <a href="https://github.com/Rjoande/ContractPack-StationDecommission">GitHub</a>
+            <a href="https://github.com/Rjoande/ContractPack-StationDecommission/releases/tag/v1.0.0">Download</a>
+          </nav>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="group" data-group="cockpit">
+      <h2>Cockpits &amp; avionics</h2>
+      <div class="grid">
+      <article class="card" data-group="cockpit" data-repo="TantaresIVAExpansion" data-ckan="yes">
+        <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/228073-*"><img src="covers/tantares-iva.jpg" alt="Tantares IVA Expansion banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
+        <div class="body">
+          <h3><a href="https://forum.kerbalspaceprogram.com/topic/228073-*">Tantares IVA Expansion</a></h3>
+          <div class="badges"><span class="badge ver" data-ver>v1.0.1</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
+          <p>Realistic MAS IVAs for the Tantares Soyuz, Soyuz LOK, Progress and Mir/ISS modules.</p>
+          <div class="meta"><span data-date>Updated 2026-11-21</span> · <span>MIT</span></div>
+          <nav class="links">
+            <a href="https://forum.kerbalspaceprogram.com/topic/228073-*">Forum thread</a>
+            <a href="https://github.com/Rjoande/TantaresIVAExpansion">GitHub</a>
+            <a href="https://github.com/Rjoande/TantaresIVAExpansion/releases/tag/v1.0.1">Download</a>
+          </nav>
+        </div>
+      </article>
+      <article class="card" data-group="cockpit" data-repo="Airplane-Plus-IVA-Pack" data-ckan="pending">
+        <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/232330-*"><img src="covers/airplane-plus-iva.jpg" alt="Airplane Plus IVA Repacked banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
+        <div class="body">
+          <h3><a href="https://forum.kerbalspaceprogram.com/topic/232330-*">Airplane Plus IVA Repacked</a></h3>
+          <div class="badges"><span class="badge ver" data-ver>v1.5.0</span><span class="badge soon" title="CKAN listing in review">CKAN soon</span></div>
+          <p>Functional IVAs for all 19 Airplane Plus cockpits, built with ASET props and MAS.</p>
+          <div class="meta"><span data-date>Updated 2026-12-11</span></div>
+          <nav class="links">
+            <a href="https://forum.kerbalspaceprogram.com/topic/232330-*">Forum thread</a>
+            <a href="https://github.com/Rjoande/Airplane-Plus-IVA-Pack">GitHub</a>
+            <a href="https://github.com/Rjoande/Airplane-Plus-IVA-Pack/releases/tag/v1.5.0">Download</a>
+          </nav>
+        </div>
+      </article>
+      <article class="card" data-group="cockpit" data-repo="MFD-Extension" data-ckan="yes">
+        <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/231711-*"><img src="covers/mfd-extension.jpg" alt="MFD Extension banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
+        <div class="body">
+          <h3><a href="https://forum.kerbalspaceprogram.com/topic/231711-*">MFD Extension</a></h3>
+          <div class="badges"><span class="badge ver" data-ver>v0.4.3</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
+          <p>A shared module bay for MAS screens: other mods plug their own pages into existing MFDs.</p>
+          <div class="meta"><span data-date>Updated 2026-12-02</span> · <span>MIT</span></div>
+          <nav class="links">
+            <a href="https://forum.kerbalspaceprogram.com/topic/231711-*">Forum thread</a>
+            <a href="https://github.com/Rjoande/MFD-Extension">GitHub</a>
+            <a href="https://github.com/Rjoande/MFD-Extension/releases/tag/v0.4.3">Download</a>
+          </nav>
+        </div>
+      </article>
+      <article class="card" data-group="cockpit" data-repo="SituationalAwareness" data-ckan="yes">
+        <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/231631-*"><img src="covers/situational-awareness.jpg" alt="Situational Awareness banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
+        <div class="body">
+          <h3><a href="https://forum.kerbalspaceprogram.com/topic/231631-*">Situational Awareness</a></h3>
+          <div class="badges"><span class="badge ver" data-ver>v0.2.6</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
+          <p>Avionics-style telemetry panel: local time, day/night phase, sun position, atmosphere and position.</p>
+          <div class="meta"><span data-date>Updated 2026-12-12</span> · <span>MIT</span></div>
+          <nav class="links">
+            <a href="https://forum.kerbalspaceprogram.com/topic/231631-*">Forum thread</a>
+            <a href="https://github.com/Rjoande/SituationalAwareness">GitHub</a>
+            <a href="https://github.com/Rjoande/SituationalAwareness/releases/tag/v0.2.6">Download</a>
+          </nav>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="group" data-group="controls">
+      <h2>Controls &amp; flight</h2>
+      <div class="grid">
+      <article class="card" data-group="controls" data-repo="KRAB" data-ckan="yes">
+        <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/231467-*"><img src="covers/krab.jpg" alt="KRAB-9000 banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
+        <div class="body">
+          <h3><a href="https://forum.kerbalspaceprogram.com/topic/231467-*">KRAB-9000</a></h3>
+          <div class="badges"><span class="badge ver" data-ver>v0.5.6</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
+          <p>Extends the Breaking Ground KAL-1000 controller with a full node-graph axis mixer.</p>
+          <div class="meta"><span data-date>Updated 2026-12-12</span> · <span>MIT</span></div>
+          <nav class="links">
+            <a href="https://forum.kerbalspaceprogram.com/topic/231467-*">Forum thread</a>
+            <a href="https://github.com/Rjoande/KRAB">GitHub</a>
+            <a href="https://github.com/Rjoande/KRAB/releases/tag/v0.5.6">Download</a>
+          </nav>
+        </div>
+      </article>
+      <article class="card" data-group="controls" data-repo="KRILL" data-ckan="yes">
+        <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/231507-*"><img src="covers/krill.jpg" alt="KRILL banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
+        <div class="body">
+          <h3><a href="https://forum.kerbalspaceprogram.com/topic/231507-*">KRILL</a></h3>
+          <div class="badges"><span class="badge ver" data-ver>v0.3.4</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
+          <p>Rebindable inputs and action groups past the stock limit of ten, transparently.</p>
+          <div class="meta"><span data-date>Updated 2026-12-11</span> · <span>MIT</span></div>
+          <nav class="links">
+            <a href="https://forum.kerbalspaceprogram.com/topic/231507-*">Forum thread</a>
+            <a href="https://github.com/Rjoande/KRILL">GitHub</a>
+            <a href="https://github.com/Rjoande/KRILL/releases/tag/v0.3.4">Download</a>
+          </nav>
+        </div>
+      </article>
+      <article class="card" data-group="controls" data-repo="ELK" data-ckan="yes">
+        <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/231826-*"><img src="covers/elk.jpg" alt="ELK - Extended Logic Keys banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
+        <div class="body">
+          <h3><a href="https://forum.kerbalspaceprogram.com/topic/231826-*">ELK - Extended Logic Keys</a></h3>
+          <div class="badges"><span class="badge ver" data-ver>v1.3.1</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
+          <p>Configurable hotkeys for stock functions that have none, plus shortcuts for popular mods.</p>
+          <div class="meta"><span data-date>Updated 2026-12-18</span> · <span>MIT</span></div>
+          <nav class="links">
+            <a href="https://forum.kerbalspaceprogram.com/topic/231826-*">Forum thread</a>
+            <a href="https://github.com/Rjoande/ELK">GitHub</a>
+            <a href="https://github.com/Rjoande/ELK/releases/tag/v1.3.1">Download</a>
+          </nav>
+        </div>
+      </article>
+      <article class="card" data-group="controls" data-repo="ApproachAutopilot" data-ckan="yes">
+        <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/231869-*"><img src="covers/approach-autopilot.jpg" alt="Approach Autopilot banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
+        <div class="body">
+          <h3><a href="https://forum.kerbalspaceprogram.com/topic/231869-*">Approach Autopilot</a></h3>
+          <div class="badges"><span class="badge ver" data-ver>v1.2.1</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
+          <p>Approach and landing controller for AtmosphereAutopilot, guided by NavInstruments.</p>
+          <div class="meta"><span data-date>Updated 2026-12-12</span> · <span>GPL-3.0</span></div>
+          <nav class="links">
+            <a href="https://forum.kerbalspaceprogram.com/topic/231869-*">Forum thread</a>
+            <a href="https://github.com/Rjoande/ApproachAutopilot">GitHub</a>
+            <a href="https://github.com/Rjoande/ApproachAutopilot/releases/tag/v1.2.1">Download</a>
+          </nav>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="group" data-group="systems">
+      <h2>Systems &amp; tools</h2>
+      <div class="grid">
+      <article class="card" data-group="systems" data-repo="RealBattery" data-ckan="yes">
+        <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/227955-*"><img src="covers/realbattery.jpg" alt="RealBattery Recharged banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
+        <div class="body">
+          <h3><a href="https://forum.kerbalspaceprogram.com/topic/227955-*">RealBattery Recharged</a></h3>
+          <div class="badges"><span class="badge ver" data-ver>v3.4.7</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
+          <p>Realistic batteries: storage and power, chemistry-based variants, wear, heat and tech progression.</p>
+          <div class="meta"><span data-date>Updated 2026-12-07</span> · <span>MIT</span></div>
+          <nav class="links">
+            <a href="https://forum.kerbalspaceprogram.com/topic/227955-*">Forum thread</a>
+            <a href="https://github.com/Rjoande/RealBattery">GitHub</a>
+            <a href="https://github.com/Rjoande/RealBattery/releases/tag/v3.4.7">Download</a>
+          </nav>
+        </div>
+      </article>
+      <article class="card" data-group="systems" data-repo="FPS-Throttle" data-ckan="pending">
+        <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/232377-*"><img src="covers/fps-throttle.jpg" alt="FPS Throttle banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
+        <div class="body">
+          <h3><a href="https://forum.kerbalspaceprogram.com/topic/232377-*">FPS Throttle</a></h3>
+          <div class="badges"><span class="badge ver" data-ver>v0.3.0</span><span class="badge beta" data-beta>beta</span><span class="badge soon" title="CKAN listing in review">CKAN soon</span></div>
+          <p>Holds your frame rate in flight by switching off or slowing down what you are not looking at.</p>
+          <div class="meta"><span data-date>Updated 2026-12-20</span> · <span>MIT</span></div>
+          <nav class="links">
+            <a href="https://forum.kerbalspaceprogram.com/topic/232377-*">Forum thread</a>
+            <a href="https://github.com/Rjoande/FPS-Throttle">GitHub</a>
+            <a href="https://github.com/Rjoande/FPS-Throttle/releases/tag/v0.3.0">Download</a>
+          </nav>
+        </div>
+      </article>
+      <article class="card" data-group="systems" data-repo="NASA_Countdown-Kerbalized" data-ckan="none">
+        <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/230051-*"><img src="covers/nasa-countdown.jpg" alt="Kerbalized NASA Countdown banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
+        <div class="body">
+          <h3><a href="https://forum.kerbalspaceprogram.com/topic/230051-*">Kerbalized NASA Countdown</a></h3>
+          <div class="badges"><span class="badge ver" data-ver>v1.0.1</span></div>
+          <p>Kerbalized launch countdown audio packs for NASA CountDown, based on real mission recordings.</p>
+          <div class="meta"><span data-date>Updated 2026-09-24</span></div>
+          <nav class="links">
+            <a href="https://forum.kerbalspaceprogram.com/topic/230051-*">Forum thread</a>
+            <a href="https://github.com/Rjoande/NASA_Countdown-Kerbalized">GitHub</a>
+            <a href="https://github.com/Rjoande/NASA_Countdown-Kerbalized/releases/tag/v1.0.1">Download</a>
+          </nav>
+        </div>
+      </article>
+      </div>
+    </section>
+    <p class="empty" id="empty" hidden>No mods match these filters.</p>
+
+    <footer>
+      <p>These mods will always be free. If they brought you some joy and you feel like paying it forward,
+         consider donating to <a href="https://www.msf.org/">Médecins Sans Frontières</a>.</p>
+      <p>Versions are read live from GitHub; page built 2026-12-20.</p>
+    </footer>
+  </div>
+
+<script>
+  // Filters: one category (or all) and, optionally, CKAN only
+  const chips = document.querySelectorAll('.chip[data-filter]');
+  const ckanOnly = document.getElementById('ckan-only');
+  let group = 'all';
+  function apply() {
+    const onlyCkan = ckanOnly.getAttribute('aria-pressed') === 'true';
+    let shown = 0;
+    document.querySelectorAll('.group').forEach(g => {
+      let n = 0;
+      g.querySelectorAll('.card').forEach(card => {
+        const hide = onlyCkan && card.dataset.ckan !== 'yes';
+        card.hidden = hide;
+        if (!hide) n++;
+      });
+      g.hidden = (group !== 'all' && g.dataset.group !== group) || n === 0;
+      if (!g.hidden) shown += n;
+    });
+    document.getElementById('empty').hidden = shown > 0;
+  }
+  chips.forEach(c => c.addEventListener('click', () => {
+    chips.forEach(x => x.classList.toggle('on', x === c));
+    group = c.dataset.filter;
+    apply();
+  }));
+  ckanOnly.addEventListener('click', () => {
+    ckanOnly.setAttribute('aria-pressed', ckanOnly.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    apply();
+  });
+
+  // Live release info from the GitHub API, cached for 6 hours; the built values stay on any failure.
+  (async () => {
+    const KEY = 'rj-releases-2', TTL = 6 * 3600 * 1000;
+    let cache = {};
+    try { cache = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+    const fresh = cache.t && Date.now() - cache.t < TTL;
+    const data = fresh ? cache.d : {};
+    const cards = [...document.querySelectorAll('.card[data-repo]')];
+    if (!fresh) {
+      await Promise.all(cards.map(async card => {
+        const repo = card.dataset.repo;
+        try {
+          // newest release, pre-releases included (releases/latest skips them)
+          const r = await fetch(`https://api.github.com/repos/Rjoande/${repo}/releases?per_page=5`);
+          if (!r.ok) return;
+          const j = (await r.json()).find(x => !x.draft);
+          if (!j) return;
+          data[repo] = { tag: j.tag_name, date: (j.published_at || '').slice(0, 10),
+                         beta: j.prerelease || /beta/i.test(j.name || '') };
+        } catch (e) {}
+      }));
+      if (Object.keys(data).length) {
+        try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), d: data })); } catch (e) {}
+      }
+    }
+    for (const card of cards) {
+      const d = data[card.dataset.repo];
+      if (!d || !d.tag) continue;
+      const ver = card.querySelector('[data-ver]');
+      ver.textContent = d.tag; ver.hidden = false;
+      let beta = card.querySelector('[data-beta]');
+      if (d.beta && !beta) {
+        beta = Object.assign(document.createElement('span'), { className: 'badge beta', textContent: 'beta' });
+        beta.dataset.beta = ''; ver.after(beta);
+      } else if (!d.beta && beta) beta.remove();
+      const date = card.querySelector('[data-date]');
+      if (d.date) { date.textContent = 'Updated ' + d.date; date.hidden = false; }
+    }
+  })();
+</script>
+</body>
+</html>
