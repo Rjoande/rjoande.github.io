@@ -119,7 +119,7 @@
       "id": "nasa-countdown", "group": "systems",
       "name": "Kerbalized NASA Countdown", "sig": "NASA CountDown Kerbalized",
       "thread": 230051, "repo": "NASA_Countdown-Kerbalized", "ckan": [],
-      "license": null, "banner_fallback": "https://i.imgur.com/opaeeKv.png",
+      "license": "MIT", "banner_fallback": "https://i.imgur.com/opaeeKv.png",
       "blurb": "Kerbalized launch countdown audio packs for NASA CountDown, based on real mission recordings."
     }
   ]
