@@ -1,0 +1,174 @@
+# rjoande.github.io — hub delle mod (GitHub Pages), banner e firma del forum
+
+Repo `Rjoande/rjoande.github.io`, clone in `E:\Giochi\KSP\Mods\_mods-hub\`.
+Lo gestisce **000_MASTER**, lavorando direttamente qui (decisione
+dell'utente del 2026-12-20; prima stava in `000_MASTER\tools\mods-hub\`
+con una copia robocopy). Commit e push restano dell'utente.
+
+Struttura:
+
+- `docs/` — **il sito pubblicato** (GitHub Pages: `main`, cartella
+  `/docs`): `index.html`, `.nojekyll`, `covers/`, `banners/`. Si genera,
+  non si modifica a mano;
+- radice — strumenti e dati: `build.py`, `make_covers.py`,
+  `make_banners.py`, `make_forum_blocks.py`, `template.html`, `mods.json`,
+  `covers.json`, `banners.json`, `you-may-also-like.json`, `art/`;
+- solo locali (`.gitignore`): `sources/` (copie delle sorgenti delle
+  copertine, ~84 MB), `prove/`, `forum-blocks.html`.
+
+Un solo file di dati, `mods.json`, da cui escono:
+
+- `docs/` — il sito statico per `https://rjoande.github.io/`;
+- `signature.txt` — la firma del forum, raggruppata per famiglie, con il
+  link "» All my mods" all'hub.
+
+Nato il 2026-12-20 (worklog di MASTER, voci 66–69). Testi della pagina in
+inglese; questo README in italiano.
+
+## Comandi
+
+```
+python E:\Giochi\KSP\Mods\_mods-hub\build.py
+python E:\Giochi\KSP\Mods\_mods-hub\build.py --offline
+```
+
+Senza `--offline` lo script legge con `gh` la release più recente di ogni
+repo, **pre-release comprese** (tag, data, beta se è pre-release o se il nome
+contiene "beta"; il link Download punta a quella release) e lo stato
+CKAN (identifier presente in `KSP-CKAN/CKAN-meta` → badge **CKAN**; assente →
+**CKAN soon**; lista vuota → nessun badge). Nella pagina pubblicata le
+versioni si aggiornano anche da sole: il browser rilegge le release dalle API
+di GitHub (cache di 6 ore); se non ci riesce restano i valori della build.
+Lo stato CKAN invece cambia solo rifacendo la build.
+Nella pagina, oltre ai filtri per famiglia, l'interruttore **On CKAN only**
+mostra solo le mod con badge CKAN (si combina con la famiglia; il numero è
+quello della build).
+
+## `mods.json`
+
+- `groups`: le famiglie, nell'ordine della pagina e della firma; `label`
+  per la pagina, `sig` per la firma.
+- `mods`: una voce per mod, nell'ordine dentro la famiglia.
+  - `id`: nome del file della copertina (`docs/covers/<id>.jpg|png|webp`);
+  - `name` per la pagina, `sig` per la firma (oggi le etichette della firma
+    dell'utente del 2026-12-20);
+  - `thread`, `repo`, `ckan` (lista di identifier: `[]` se non va su CKAN);
+    `thread: null` per una mod senza thread proprio (StockNames): il link
+    principale e la firma puntano al repo, niente link "Forum thread";
+  - `license`: `null` dove non è chiara (APIP, NASA Countdown);
+  - `banner_fallback`: URL imgur del banner usato nei primi post (rilevato
+    sul forum il 2026-12-20), usato finché manca la copertina; `null` per
+    Station Decommission, che non ha un banner;
+  - `cover_focus` (facoltativo): `object-position` CSS della copertina,
+    per esempio `"50% 30%"`, se il taglio 2:1 sposta il soggetto;
+  - `blurb`: una frase in inglese, dalle descrizioni dei repo e dei `.netkan`.
+
+Una mod nuova: una voce in `mods.json`, la sua copertina (`covers.json`,
+`make_covers.py`), il banner (`banners.json`, `make_banners.py`),
+`build.py`; poi commit e push (utente) e firma da `signature.txt`.
+
+## Copertine e banner
+
+Due immagini diverse per mod (decisione dell'utente del 2026-12-20):
+
+- **banner del forum** (200x100, con il nome): restano nei primi post,
+  dove sono l'unica cosa che identifica la mod;
+- **copertina dell'hub** (`docs/covers/<id>.jpg`, 800x400, 2:1, **senza
+  testo**): la scheda ha già nome e descrizione, quindi la copertina mostra
+  la mod (screenshot, interfaccia, mascotte). Soggetto al centro.
+
+Senza copertina la pagina usa il banner del forum; senza nessuno dei due,
+il nome. La build elenca le copertine mancanti.
+
+Le sorgenti delle copertine sono **copie dell'hub** in `sources/`: l'hub
+non dipende dalle cartelle delle mod, che possono spostare o cancellare i
+loro file. `covers.json` dice per ogni mod il file in `sources/`, da dove
+è stato copiato (`origin`, percorso sotto `Mods\`), il centro del taglio
+2:1 (`center`, 0..1: `[0.5, 0.0]` = allineato in alto) e `pixel` per la
+pixel art.
+`overlays` (facoltativo) mette sopra la copertina uno o più screenshot
+dell'interfaccia, anche loro copiati in `sources/`: `box` = `[x, y,
+larghezza]` in frazioni della copertina, con angoli arrotondati, bordo
+sottile e ombra (esempio: KRILL, finestra della mod sopra l'illustrazione).
+
+```
+python E:\Giochi\KSP\Mods\_mods-hub\make_covers.py
+python E:\Giochi\KSP\Mods\_mods-hub\make_covers.py krab elk
+python E:\Giochi\KSP\Mods\_mods-hub\make_covers.py --import
+```
+
+`--import` copia in `sources/` le `origin` che mancano (mai sovrascrive):
+per cambiare un'immagine si toglie la vecchia copia, si aggiorna
+`covers.json` e si rilancia. Le copertine in `docs/covers/` si rifanno
+sempre da `sources/`, mai a mano. `provino.jpg` (candidate del
+2026-12-20) e `copertine-prova.jpg` (le copertine attuali affiancate)
+servono solo a scegliere.
+
+`make_covers.py` sa anche ritagliare la sorgente (`crop`), ripulirla
+(`clean`: rettangoli riempiti e linee cancellate interpolando i pixel ai
+lati) e ritagliare le sovrapposizioni: formato completo nel docstring.
+
+**Prove** (`prove/`): stesso formato in `prove/covers-prove.json`,
+uscita in `prove/`, il sito non le vede:
+
+```
+python make_covers.py --config prove/covers-prove.json --out prove
+```
+
+Una prova approvata passa in `covers.json` (stessa voce) e si rifà con
+`make_covers.py`. `prove/prove-affiancate.jpg` le mostra insieme.
+
+Al 2026-12-20 tutte e 16 le mod hanno la copertina. Artwork dell'utente
+in `art/` (`NCD.jpeg`, `RB.jpeg`). StockNames: diff in stile GitHub del
+rinomino `JNSQKerbin` → `Kerbin` (righe vere di `JNSQ-Reborn/Bodies/Kerbin.cfg`),
+generato da `art/make_stocknames_diff.py` in `art/StockNames-diff.png`.
+KSO: screenshot intero di Taranis con la finestra dei risultati
+ingrandita (tenuta così dall'utente il 2026-12-20).
+
+## Banner del forum
+
+I banner delle sezioni "You may also like..." dei primi post (200x100)
+sono serviti dall'hub, `https://rjoande.github.io/banners/<id>.png`
+(decisione dell'utente del 2026-12-20): il forum incorpora le immagini
+dall'URL originale, senza copia (verificato quel giorno), quindi
+sostituire un file aggiorna tutti i thread (cache di GitHub Pages: 10
+minuti). **Id e percorsi non si cambiano più**: ogni thread li cita.
+
+`make_banners.py` li ricava dalle copertine (`docs/covers/<id>.jpg`):
+sfumatura nera in basso, titolo bianco, sottotitolo arancione facoltativo,
+angoli retti; testi in `banners.json`. Rifarli dopo aver cambiato una
+copertina:
+
+```
+python E:\Giochi\KSP\Mods\_mods-hub\make_banners.py
+python E:\Giochi\KSP\Mods\_mods-hub\make_banners.py krab elk
+```
+
+Abbinamenti per thread in `you-may-also-like.json` (`now` = forum, `new` =
+proposta); `make_forum_blocks.py` scrive `forum-blocks.html` (locale, non
+pubblicato): un blocco per thread con la struttura del forum (H4, paragrafo
+centrato di banner cliccabili, link all'hub) e il pulsante **Copia**, che
+copia il blocco come testo formattato.
+
+I vecchi banner imgur (`banner_fallback` in `mods.json`) restano solo come
+riserva della pagina.
+
+## Pubblicazione (utente)
+
+Ogni aggiornamento: MASTER rigenera `docs/` con gli script, poi l'utente
+fa commit e push su `main`. Pages serve `main` / `docs` (Settings → Pages
+→ Deploy from a branch); gli indirizzi pubblici non dipendono dalla
+cartella (`/covers/…`, `/banners/…`).
+
+**Convivenza con le Pages di progetto** (verificato il 2026-12-20 con le
+API di GitHub): l'unico altro repo con Pages è RealBattery, pagina di
+progetto su `https://rjoande.github.io/RealBattery/` (ramo `gh-pages`,
+nessun dominio personalizzato). Il sito utente occupa la radice e le
+pagine di progetto restano sui loro percorsi. Regole:
+
+- in `docs/` non creare mai una cartella con il nome di un repo che ha
+  Pages (oggi `RealBattery/`), perché si sovrapporrebbe al percorso
+  della pagina di progetto;
+- non dare al sito utente un dominio personalizzato (`CNAME`) senza
+  pensarci: le pagine di progetto lo seguirebbero e cambierebbero
+  indirizzo.

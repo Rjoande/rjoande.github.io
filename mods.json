@@ -1,0 +1,126 @@
+{
+  "owner": "Rjoande",
+  "title": "Rjoande's KSP mods",
+  "tagline": "Free mods for Kerbal Space Program 1.12.x",
+  "forum_topic": "https://forum.kerbalspaceprogram.com/topic/{thread}-*",
+  "groups": [
+    { "id": "science",  "label": "Science & career",     "sig": "Science & career" },
+    { "id": "cockpit",  "label": "Cockpits & avionics",  "sig": "Cockpits & avionics" },
+    { "id": "controls", "label": "Controls & flight",    "sig": "Controls & flight" },
+    { "id": "systems",  "label": "Systems & tools",      "sig": "Systems & tools" }
+  ],
+  "mods": [
+    {
+      "id": "kso", "group": "science",
+      "name": "Kerbal Science Overhaul", "sig": "Kerbal Science Overhaul",
+      "thread": 230013, "repo": "KerbalScienceOverhaul", "ckan": ["KerbalScienceOverhaul"],
+      "license": "MIT", "banner_fallback": "https://i.imgur.com/eVrzsAF.png",
+      "blurb": "Refactored and localized science content for Kerbal Space Program."
+    },
+    {
+      "id": "timeforscience", "group": "science",
+      "name": "Time for Science!", "sig": "Time for Science!",
+      "thread": 231557, "repo": "TimeForScience", "ckan": ["TimeForScience"],
+      "license": "MIT", "banner_fallback": "https://i.imgur.com/MlvKU33.png",
+      "blurb": "Science experiments take real time to complete, proportional to the science they yield."
+    },
+    {
+      "id": "kspedia-jnsq", "group": "science",
+      "name": "KSPedia for JNSQ/GEP", "sig": "KSPedia for JNSQ",
+      "thread": 229323, "repo": "KSPedia-for-JNSQ", "ckan": ["JNSQ-KSPedia", "JNSQ-GEP-KSPedia"],
+      "license": "CC BY-NC-ND 4.0", "banner_fallback": "https://i.imgur.com/2HvL5nA.png",
+      "blurb": "In-game reference pages for JNSQ and GEP: Delta-V map, PlanetWiki and antenna distances."
+    },
+    {
+      "id": "jnsq-stocknames", "group": "science",
+      "name": "JNSQ-Reborn StockNames", "sig": "JNSQ-Reborn StockNames",
+      "thread": null, "repo": "JNSQ-Reborn-StockNames", "ckan": ["JNSQ-Reborn-StockNames"],
+      "license": "MIT", "banner_fallback": null,
+      "blurb": "Gives JNSQ-Reborn's bodies their stock internal names back, so science, contracts, Kerbal Konstructs, NavInstruments and saves keep working."
+    },
+    {
+      "id": "station-decommission", "group": "science",
+      "name": "Contract Pack: Station Decommission", "sig": "Station Decommission",
+      "thread": 232360, "repo": "ContractPack-StationDecommission", "ckan": ["ContractConfigurator-StationDecommission"],
+      "license": "MIT", "banner_fallback": null,
+      "blurb": "Add-on for Bases and Stations: evacuate and deorbit stations that have been in orbit for over a Kerbin year."
+    },
+    {
+      "id": "tantares-iva", "group": "cockpit",
+      "name": "Tantares IVA Expansion", "sig": "Tantares IVAs",
+      "thread": 228073, "repo": "TantaresIVAExpansion", "ckan": ["TantaresIVAExpansion"],
+      "license": "MIT", "banner_fallback": "https://i.imgur.com/x3yMkL4.png",
+      "blurb": "Realistic MAS IVAs for the Tantares Soyuz, Soyuz LOK, Progress and Mir/ISS modules."
+    },
+    {
+      "id": "airplane-plus-iva", "group": "cockpit",
+      "name": "Airplane Plus IVA Repacked", "sig": "Airplane Plus IVA Repacked",
+      "thread": 232330, "repo": "Airplane-Plus-IVA-Pack", "ckan": ["Airplane-Plus-Iva-Pack"],
+      "license": null, "banner_fallback": "https://i.imgur.com/eEdc0by.png",
+      "blurb": "Functional IVAs for all 19 Airplane Plus cockpits, built with ASET props and MAS."
+    },
+    {
+      "id": "mfd-extension", "group": "cockpit",
+      "name": "MFD Extension", "sig": "MFD Extension",
+      "thread": 231711, "repo": "MFD-Extension", "ckan": ["MFDExtension"],
+      "license": "MIT", "banner_fallback": "https://i.imgur.com/XoVSdlO.png",
+      "blurb": "A shared module bay for MAS screens: other mods plug their own pages into existing MFDs."
+    },
+    {
+      "id": "situational-awareness", "group": "cockpit",
+      "name": "Situational Awareness", "sig": "Situational Awareness",
+      "thread": 231631, "repo": "SituationalAwareness", "ckan": ["SituationalAwareness"],
+      "license": "MIT", "banner_fallback": "https://i.imgur.com/VgdKxIh.png",
+      "blurb": "Avionics-style telemetry panel: local time, day/night phase, sun position, atmosphere and position."
+    },
+    {
+      "id": "krab", "group": "controls",
+      "name": "KRAB-9000", "sig": "KRAB-9000 Controller",
+      "thread": 231467, "repo": "KRAB", "ckan": ["KRAB"],
+      "license": "MIT", "banner_fallback": "https://i.imgur.com/u6QfIWl.png",
+      "blurb": "Extends the Breaking Ground KAL-1000 controller with a full node-graph axis mixer."
+    },
+    {
+      "id": "krill", "group": "controls",
+      "name": "KRILL", "sig": "KRILL Action Groups",
+      "thread": 231507, "repo": "KRILL", "ckan": ["KRILL"],
+      "license": "MIT", "banner_fallback": "https://i.imgur.com/TRFzAVB.png",
+      "blurb": "Rebindable inputs and action groups past the stock limit of ten, transparently."
+    },
+    {
+      "id": "elk", "group": "controls",
+      "name": "ELK - Extended Logic Keys", "sig": "Extended Logical Keys",
+      "thread": 231826, "repo": "ELK", "ckan": ["ELK"],
+      "license": "MIT", "banner_fallback": "https://i.imgur.com/UEzMiLf.png",
+      "blurb": "Configurable hotkeys for stock functions that have none, plus shortcuts for popular mods."
+    },
+    {
+      "id": "approach-autopilot", "group": "controls",
+      "name": "Approach Autopilot", "sig": "Landing Autopilot",
+      "thread": 231869, "repo": "ApproachAutopilot", "ckan": ["ApproachAutopilot"],
+      "license": "GPL-3.0", "banner_fallback": "https://i.imgur.com/9UAR3jb.png",
+      "blurb": "Approach and landing controller for AtmosphereAutopilot, guided by NavInstruments."
+    },
+    {
+      "id": "realbattery", "group": "systems",
+      "name": "RealBattery Recharged", "sig": "RealBattery Recharged",
+      "thread": 227955, "repo": "RealBattery", "ckan": ["RealBattery"],
+      "license": "MIT", "banner_fallback": "https://i.imgur.com/nVo0NRd.png",
+      "blurb": "Realistic batteries: storage and power, chemistry-based variants, wear, heat and tech progression."
+    },
+    {
+      "id": "fps-throttle", "group": "systems",
+      "name": "FPS Throttle", "sig": "FPS Throttle",
+      "thread": 232377, "repo": "FPS-Throttle", "ckan": ["FPSThrottle"],
+      "license": "MIT", "banner_fallback": "https://i.imgur.com/1Gospgp.png",
+      "blurb": "Holds your frame rate in flight by switching off or slowing down what you are not looking at."
+    },
+    {
+      "id": "nasa-countdown", "group": "systems",
+      "name": "Kerbalized NASA Countdown", "sig": "NASA CountDown Kerbalized",
+      "thread": 230051, "repo": "NASA_Countdown-Kerbalized", "ckan": [],
+      "license": null, "banner_fallback": "https://i.imgur.com/opaeeKv.png",
+      "blurb": "Kerbalized launch countdown audio packs for NASA CountDown, based on real mission recordings."
+    }
+  ]
+}

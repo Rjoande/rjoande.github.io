@@ -1,0 +1,21 @@
+{
+  "_note": "Forum banners (200x100) made by make_banners.py from site/covers/<id>.jpg: title in white, optional subtitle in orange. Served at https://rjoande.github.io/banners/<id>.png: keep ids stable, every thread links them.",
+  "banners": {
+    "kso":                    ["Kerbal Science Overhaul", null],
+    "timeforscience":         ["Time for Science!", null],
+    "kspedia-jnsq":           ["KSPedia", "for JNSQ & GEP"],
+    "jnsq-stocknames":        ["StockNames", "for JNSQ-Reborn"],
+    "station-decommission":   ["Station Decommission", "Contract Pack"],
+    "tantares-iva":           ["Tantares IVA", "Expansion"],
+    "airplane-plus-iva":      ["Airplane Plus IVA", "Repacked"],
+    "mfd-extension":          ["MFD Extension", null],
+    "situational-awareness":  ["Situational Awareness", null],
+    "krab":                   ["KRAB-9000", "Controller"],
+    "krill":                  ["KRILL", "More Action Groups"],
+    "elk":                    ["ELK", "Extended Logic Keys"],
+    "approach-autopilot":     ["Approach Autopilot", null],
+    "realbattery":            ["RealBattery", "Recharged"],
+    "fps-throttle":           ["FPS Throttle", null],
+    "nasa-countdown":         ["NASA Countdown", "Kerbalized"]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "_note": "Banners shown in the 'You may also like...' section of each first post. 'now' = what is on the forum (notes/forum-you-may-also-like.md, verified online 2026-12-20); 'new' = what forum-blocks.html gives (equal to 'now' after the 2026-12-20 revision; runtime contracts first, ecosistema.md section 2). make_forum_blocks.py turns 'new' into forum-blocks.html.",
+  "extra_threads": {
+    "stockbraketoggle": {"name": "StockBrakeToggle (retired)", "thread": 231432}
+  },
+  "threads": {
+    "kso":                   {"now": ["jnsq-stocknames", "timeforscience", "kspedia-jnsq"],  "new": ["jnsq-stocknames", "timeforscience", "kspedia-jnsq"]},
+    "timeforscience":        {"now": ["kso", "realbattery"],                                       "new": ["kso", "realbattery"]},
+    "kspedia-jnsq":          {"now": ["kso", "jnsq-stocknames"],                             "new": ["kso", "jnsq-stocknames"]},
+    "station-decommission":  {"now": ["kso", "tantares-iva"],                                      "new": ["kso", "tantares-iva"]},
+    "tantares-iva":          {"now": ["fps-throttle", "airplane-plus-iva", "mfd-extension"], "new": ["fps-throttle", "airplane-plus-iva", "mfd-extension"]},
+    "airplane-plus-iva":     {"now": ["approach-autopilot", "fps-throttle", "tantares-iva"], "new": ["approach-autopilot", "fps-throttle", "tantares-iva"]},
+    "mfd-extension":         {"now": ["situational-awareness", "krab", "krill", "realbattery", "fps-throttle"], "new": ["situational-awareness", "krab", "krill", "realbattery", "fps-throttle"]},
+    "situational-awareness": {"now": ["mfd-extension", "jnsq-stocknames", "realbattery"],                      "new": ["mfd-extension", "jnsq-stocknames", "realbattery"]},
+    "krab":                  {"now": ["krill", "mfd-extension"],                            "new": ["krill", "mfd-extension"]},
+    "krill":                 {"now": ["krab", "elk", "mfd-extension"],                             "new": ["krab", "elk", "mfd-extension"]},
+    "elk":                   {"now": ["approach-autopilot", "krill"],                      "new": ["approach-autopilot", "krill"]},
+    "approach-autopilot":    {"now": ["elk", "airplane-plus-iva"],                "new": ["elk", "airplane-plus-iva"]},
+    "realbattery":           {"now": ["mfd-extension", "timeforscience"], "new": ["mfd-extension", "timeforscience"]},
+    "fps-throttle":          {"now": ["mfd-extension", "tantares-iva", "airplane-plus-iva"],       "new": ["mfd-extension", "tantares-iva", "airplane-plus-iva"]},
+    "nasa-countdown":        {"now": ["tantares-iva", "mfd-extension"],                            "new": ["tantares-iva", "mfd-extension"]},
+    "stockbraketoggle":      {"now": ["elk"],                                                      "new": ["elk"]}
+  }
+}

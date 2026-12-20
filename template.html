@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{TAGLINE}}: {{COUNT}} mods with forum threads, downloads and CKAN status.">
+<style>
+  :root {
+    --bg: #0c1220; --bg2: #121a2c; --card: #172036; --line: #26314d;
+    --text: #e6e9f2; --muted: #9aa4bd; --accent: #f2a541; --accent2: #6cc4ff;
+    --ok: #57c98a; --warn: #e3b448;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f4f6fb; --bg2: #e9edf6; --card: #ffffff; --line: #d9dfec;
+      --text: #172036; --muted: #5a6680; --accent: #c4720b; --accent2: #1f6fb2;
+      --ok: #23874f; --warn: #946a00;
+      color-scheme: light;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: radial-gradient(1200px 600px at 80% -10%, var(--bg2), var(--bg));
+    background-attachment: fixed; color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--accent2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 48px 0 20px; }
+  header h1 { margin: 0; font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.01em; }
+  header p { margin: 6px 0 0; color: var(--muted); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 8px;
+             position: sticky; top: 0; padding: 12px 0; z-index: 2;
+             background: linear-gradient(var(--bg) 70%, transparent); }
+  .chip { border: 1px solid var(--line); background: var(--card); color: var(--text);
+          border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+  .chip span { color: var(--muted); margin-left: 4px; }
+  .chip.on { border-color: var(--accent); color: var(--accent); }
+  .chip:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+  .toggle[aria-pressed="true"] { border-color: var(--ok); color: var(--ok); }
+  .toggle[aria-pressed="true"]::before { content: "\2713  "; }
+  .empty { color: var(--muted); margin: 32px 0; }
+  .group { margin: 28px 0 40px; }
+  .group h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em;
+              color: var(--muted); margin: 0 0 14px; border-bottom: 1px solid var(--line);
+              padding-bottom: 8px; }
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+          overflow: hidden; display: flex; flex-direction: column;
+          transition: transform .15s ease, border-color .15s ease; }
+  .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .visual { display: block; aspect-ratio: 2 / 1; background: var(--bg2); }
+  .visual img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .nobanner { display: flex; height: 100%; align-items: center; justify-content: center;
+              padding: 12px; text-align: center; font-weight: 600; color: var(--accent); }
+  .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .body h3 { margin: 0; font-size: 18px; }
+  .body h3 a { color: var(--text); }
+  .body p { margin: 0; color: var(--muted); font-size: 14.5px; flex: 1; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge { font-size: 12px; padding: 1px 8px; border-radius: 6px; border: 1px solid var(--line); }
+  .badge.ver { color: var(--text); }
+  .badge.beta { color: var(--warn); border-color: var(--warn); }
+  .badge.ckan { color: var(--ok); border-color: var(--ok); }
+  .badge.soon { color: var(--muted); border-style: dashed; }
+  .meta { font-size: 12.5px; color: var(--muted); min-height: 1em; }
+  .links { display: flex; gap: 14px; font-size: 14px; padding-top: 6px; border-top: 1px solid var(--line); }
+  footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top: 1px solid var(--line); }
+  footer p { margin: 6px 0; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>{{TITLE}}</h1>
+      <p>{{TAGLINE}} · {{COUNT}} mods · <a href="https://github.com/{{OWNER}}">github.com/{{OWNER}}</a></p>
+    </header>
+
+    <div class="filters" role="toolbar" aria-label="Filter by category">
+        {{CHIPS}}
+        <button class="chip toggle" id="ckan-only" aria-pressed="false"
+                title="Show only mods installable with CKAN">On CKAN only <span>{{CKAN_COUNT}}</span></button>
+    </div>
+{{SECTIONS}}
+    <p class="empty" id="empty" hidden>No mods match these filters.</p>
+
+    <footer>
+      <p>These mods will always be free. If they brought you some joy and you feel like paying it forward,
+         consider donating to <a href="https://www.msf.org/">Médecins Sans Frontières</a>.</p>
+      <p>Versions are read live from GitHub; page built {{BUILT}}.</p>
+    </footer>
+  </div>
+
+<script>
+  // Filters: one category (or all) and, optionally, CKAN only
+  const chips = document.querySelectorAll('.chip[data-filter]');
+  const ckanOnly = document.getElementById('ckan-only');
+  let group = 'all';
+  function apply() {
+    const onlyCkan = ckanOnly.getAttribute('aria-pressed') === 'true';
+    let shown = 0;
+    document.querySelectorAll('.group').forEach(g => {
+      let n = 0;
+      g.querySelectorAll('.card').forEach(card => {
+        const hide = onlyCkan && card.dataset.ckan !== 'yes';
+        card.hidden = hide;
+        if (!hide) n++;
+      });
+      g.hidden = (group !== 'all' && g.dataset.group !== group) || n === 0;
+      if (!g.hidden) shown += n;
+    });
+    document.getElementById('empty').hidden = shown > 0;
+  }
+  chips.forEach(c => c.addEventListener('click', () => {
+    chips.forEach(x => x.classList.toggle('on', x === c));
+    group = c.dataset.filter;
+    apply();
+  }));
+  ckanOnly.addEventListener('click', () => {
+    ckanOnly.setAttribute('aria-pressed', ckanOnly.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    apply();
+  });
+
+  // Live release info from the GitHub API, cached for 6 hours; the built values stay on any failure.
+  (async () => {
+    const KEY = 'rj-releases-2', TTL = 6 * 3600 * 1000;
+    let cache = {};
+    try { cache = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+    const fresh = cache.t && Date.now() - cache.t < TTL;
+    const data = fresh ? cache.d : {};
+    const cards = [...document.querySelectorAll('.card[data-repo]')];
+    if (!fresh) {
+      await Promise.all(cards.map(async card => {
+        const repo = card.dataset.repo;
+        try {
+          // newest release, pre-releases included (releases/latest skips them)
+          const r = await fetch(`https://api.github.com/repos/{{OWNER}}/${repo}/releases?per_page=5`);
+          if (!r.ok) return;
+          const j = (await r.json()).find(x => !x.draft);
+          if (!j) return;
+          data[repo] = { tag: j.tag_name, date: (j.published_at || '').slice(0, 10),
+                         beta: j.prerelease || /beta/i.test(j.name || '') };
+        } catch (e) {}
+      }));
+      if (Object.keys(data).length) {
+        try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), d: data })); } catch (e) {}
+      }
+    }
+    for (const card of cards) {
+      const d = data[card.dataset.repo];
+      if (!d || !d.tag) continue;
+      const ver = card.querySelector('[data-ver]');
+      ver.textContent = d.tag; ver.hidden = false;
+      let beta = card.querySelector('[data-beta]');
+      if (d.beta && !beta) {
+        beta = Object.assign(document.createElement('span'), { className: 'badge beta', textContent: 'beta' });
+        beta.dataset.beta = ''; ver.after(beta);
+      } else if (!d.beta && beta) beta.remove();
+      const date = card.querySelector('[data-date]');
+      if (d.date) { date.textContent = 'Updated ' + d.date; date.hidden = false; }
+    }
+  })();
+</script>
+</body>
+</html>

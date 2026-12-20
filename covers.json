@@ -1,0 +1,21 @@
+{
+  "_note": "One entry per mod id. 'source' is the hub's own copy in sources/; 'origin' records where it came from (Mods\\...). 'center' = [x, y] of the 2:1 crop, 0..1 (0 = left/top). 'pixel' = nearest-neighbour scaling for pixel art. 'overlays' = UI screenshots pasted on top: box = [x, y, width] as fractions of the cover.",
+  "covers": {
+    "timeforscience":         {"source": "timeforscience.jpg", "origin": "TimeForScience/screenshots/20260724230137_1.jpg", "clean": {"fill": [[230, 48, 626, 238, [0, 0, 0]]], "lines": [{"points": [[427, 236], [428, 257], [438, 277], [490, 360], [527, 420], [553, 467], [561, 487]], "width": 5}]}, "center": [0.6, 0.5], "overlays": [{"source": "t4s-window.png", "origin": "000_Testbed/archivio/TimeForScience-20261209-01/risposta/screenshot/TimeForScience-20261209-01-S1-temperature-scan-simulation.png", "crop": [1258, 578, 2662, 1444], "box": [0.02, 0.035, 0.36]}]},
+    "kspedia-jnsq":           {"source": "kspedia-jnsq.jpg", "origin": "KSPedia-for-JNSQ/docs/images/wiki-kerbin.jpg", "center": [0.5, 0.0]},
+    "station-decommission":   {"source": "station-decommission.jpg", "origin": "ContractPack-StationDecommission/docs/images/station-reentry.jpg", "center": [0.5, 0.45], "overlays": [{"source": "sd-contract.png", "origin": "ContractPack-StationDecommission/notes/forum/mission-control.png", "crop": [515, 0, 1537, 1022], "box": [0.62, 0.06, 0.35]}]},
+    "tantares-iva":           {"source": "tantares-iva.jpg", "origin": "TantaresIVAExpansion/notes/screenshots/KSPTransfer/TIE/20261106020247_1.jpg", "center": [0.5, 0.5]},
+    "airplane-plus-iva":      {"source": "airplane-plus-iva.png", "origin": "Airplane-Plus-IVA-Pack/notes/screenshots-1.5.0/Airplane-Plus-IVA-Pack-20261207-01-S3-MK1-Business-Cockpit.png", "center": [0.5, 0.5]},
+    "mfd-extension":          {"source": "mfd-extension.jpg", "origin": "MFD-Extension/notes/archive/screenshots/KSPTransfer/MFD/20260903000323_1.jpg", "center": [0.5, 0.6]},
+    "situational-awareness":  {"source": "situational-awareness.jpg", "origin": "SituationalAwareness/notes/screenshots/forum-0.2.6-S5-alba-in-volo.jpg", "center": [0.5, 0.5]},
+    "krab":                   {"source": "krab.jpeg", "origin": "KRAB/docs/KRAB.jpeg", "center": [0.5, 0.5], "overlays": [{"source": "krab-editor.png", "origin": "000_Testbed/archivio/KRAB-20261204-01/risposta/screenshot/KRAB-20261204-01-S1-editor.png", "crop": [774, 402, 1706, 1446], "box": [0.715, 0.05, 0.265]}]},
+    "krill":                  {"source": "krill.jpeg", "origin": "KRILL/dev/KRILL.jpeg", "center": [0.5, 0.5], "overlays": [{"source": "krill-ui.jpg", "origin": "KRILL/dev/krillUI.jpg", "box": [0.555, 0.07, 0.42]}]},
+    "elk":                    {"source": "elk.jpg", "origin": "ELK/assets/Elk2.jpg", "center": [0.5, 0.35]},
+    "approach-autopilot":     {"source": "apr-carrello.png", "origin": "ApproachAutopilot/notes/repertorio/install-reale/20261213/14-002107-finale-carrello-senza-interfaccia.png", "center": [0.5, 0.5], "overlays": [{"source": "apr-gui.png", "origin": "ApproachAutopilot/notes/repertorio/install-reale/20261213/15-002115-minimums.png", "crop": [351, 112, 771, 743], "box": [0.04, 0.08, 0.27]}]},
+    "fps-throttle":           {"source": "fps-throttle.jpg", "origin": "FPS-Throttle/notes/forum/real-reentry.jpg", "center": [0.5, 0.5]},
+    "nasa-countdown":         {"source": "art-nasa-countdown.jpeg", "origin": "_mods-hub/art/NCD.jpeg"},
+    "kso":                    {"source": "kso-taranis.png", "origin": "000_Testbed/archivio/KerbalScienceOverhaul-20261130-01/risposta/screenshot/KerbalScienceOverhaul-20261130-01-S1-p9-taranis-high.png", "crop": [500, 350, 2800, 1500], "overlays": [{"source": "kso-results.png", "origin": "000_Testbed/archivio/KerbalScienceOverhaul-20261130-01/risposta/screenshot/KerbalScienceOverhaul-20261130-01-S1-p9-taranis-high.png", "crop": [1608, 865, 2235, 1292], "box": [0.34, 0.3, 0.42]}]},
+    "jnsq-stocknames":        {"source": "art-jnsq-stocknames.png", "origin": "_mods-hub/art/StockNames-diff.png"},
+    "realbattery":            {"source": "art-realbattery.jpeg", "origin": "_mods-hub/art/RB.jpeg", "overlays": [{"source": "rb-mfd.jpg", "origin": "MFD-Extension/notes/archive/screenshots/KSPTransfer/MFD/20260902234456_1.jpg", "crop": [470, 690, 1650, 1330], "box": [0.615, 0.24, 0.36]}]}
+  }
+}
