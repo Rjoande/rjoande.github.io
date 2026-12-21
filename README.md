@@ -43,6 +43,25 @@ Lo stato CKAN invece cambia solo rifacendo la build.
 Nella pagina, oltre ai filtri per famiglia, l'interruttore **On CKAN only**
 mostra solo le mod con badge CKAN (si combina con la famiglia; il numero è
 quello della build).
+A destra, l'interruttore **Details** (ricordato tra le visite) mostra in ogni
+scheda le etichette di contenuto e la dimensione del download. Le etichette
+hanno un ordine fisso d'importanza (Plugin, Config, Models, Textures, Scripts,
+Audio, KSPedia): la build le ricava da cosa c'è in `GameData/` del repo al tag
+della release, non da quanto pesa (`.dll`, `.cfg` fuori da `Localization/`,
+`.mu`, `.dds/.tga/.mbm/.jpg`, `.lua/.ks`, `.wav/.ogg`, `.ksp`; PNG, `.version`
+e testi non contano). La dimensione è quella degli zip della release (più zip:
+separati da " / "), riletta anche dal browser. La build stampa per ogni mod le
+etichette usate e segnala le mod senza `GameData` nel repo (decisione
+dell'utente del 2026-12-21).
+Nello stesso blocco c'è lo **stato di sviluppo** (standard §4.3): una barra
+con le voci fatte (`CHANGELOG.md`: sezioni `## vX.Y.Z` e `[Unreleased]`,
+tranne `### Fixed`) contro quelle previste (`ROADMAP.md`: `## Next`,
+tratteggiate, e `## Later`), più un'etichetta: *Active development* se Next
+ha voci, *More planned* se ne ha solo Later, *Feature-complete* se non c'è
+nulla (`- Nothing planned.` non conta). I due file si leggono dal branch
+`dev`, dove la roadmap vive, e dal branch principale se `dev` non c'è; una
+mod senza `ROADMAP.md` non mostra la barra. Lo stato si aggiorna solo
+rifacendo la build.
 
 ## `mods.json`
 
@@ -62,6 +81,21 @@ quello della build).
   - `cover_focus` (facoltativo): `object-position` CSS della copertina,
     per esempio `"50% 30%"`, se il taglio 2:1 sposta il soggetto;
   - `blurb`: una frase in inglese, dalle descrizioni dei repo e dei `.netkan`.
+  - `content` (facoltativo): lista di etichette che sostituisce quelle
+    calcolate, nell'ordine voluto (oggi KSO, KSPedia, NASA Countdown).
+- `previews`: le anteprime della sezione *On the drawing board*, in fondo
+  alla pagina (decisione dell'utente del 2026-12-21). Lista **curata a
+  mano**: la build non legge `Ideas.md`. Ci vanno solo mod nuove; il futuro
+  di una mod esistente sta nel suo `ROADMAP.md`. Restano fuori le idee per uso
+  personale, i progetti privati e i lavori su mod di altri autori
+  (TweakScale, Hangar Extender). Campi: `id`, `name` (titolo provvisorio),
+  `stage` (`idea`, `research`, `design`, `development`, come le fasi
+  dell'incubatrice), `blurb` in inglese, `related` (id di mod in `mods`,
+  facoltativo), `link` (facoltativo, per esempio una discussione sul forum).
+  Una mod pubblica senza ancora una release (oggi Fishbowl) sta qui con
+  `stage: development` e `link` al repo; alla prima release passa in `mods`.
+  La sezione compare solo con il filtro *All* e senza *On CKAN only*, e non
+  entra nei conteggi.
 
 Una mod nuova: una voce in `mods.json`, la sua copertina (`covers.json`,
 `make_covers.py`), il banner (`banners.json`, `make_banners.py`),

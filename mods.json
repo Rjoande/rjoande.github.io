@@ -14,6 +14,7 @@
       "id": "kso", "group": "science",
       "name": "Kerbal Science Overhaul", "sig": "Kerbal Science Overhaul",
       "thread": 230013, "repo": "KerbalScienceOverhaul", "ckan": ["KerbalScienceOverhaul"],
+      "content": ["Config", "Plugin"],
       "license": "MIT", "banner_fallback": "https://i.imgur.com/eVrzsAF.png",
       "blurb": "Refactored and localized science content for Kerbal Space Program."
     },
@@ -28,6 +29,7 @@
       "id": "kspedia-jnsq", "group": "science",
       "name": "KSPedia for JNSQ/GEP", "sig": "KSPedia for JNSQ",
       "thread": 229323, "repo": "KSPedia-for-JNSQ", "ckan": ["JNSQ-KSPedia", "JNSQ-GEP-KSPedia"],
+      "content": ["KSPedia"],
       "license": "CC BY-NC-ND 4.0", "banner_fallback": "https://i.imgur.com/2HvL5nA.png",
       "blurb": "In-game reference pages for JNSQ and GEP: Delta-V map, PlanetWiki and antenna distances."
     },
@@ -119,8 +121,36 @@
       "id": "nasa-countdown", "group": "systems",
       "name": "Kerbalized NASA Countdown", "sig": "NASA CountDown Kerbalized",
       "thread": 230051, "repo": "NASA_Countdown-Kerbalized", "ckan": [],
+      "content": ["Audio"],
       "license": "MIT", "banner_fallback": "https://i.imgur.com/opaeeKv.png",
       "blurb": "Kerbalized launch countdown audio packs for NASA CountDown, based on real mission recordings."
+    }
+  ],
+  "previews": [
+    {
+      "id": "fishbowl", "name": "Fishbowl", "stage": "development",
+      "blurb": "Smoked window glass, opacity by kind of part and cabin lights seen through the windows. An add-on for ShineFix.",
+      "related": ["airplane-plus-iva"], "link": "https://github.com/Rjoande/Fishbowl"
+    },
+    {
+      "id": "turboprop-autopilot", "name": "Turboprop Autopilot", "stage": "idea",
+      "blurb": "Lets AtmosphereAutopilot's speed control fly with Breaking Ground propellers and rotors, with a blade governor.",
+      "related": ["approach-autopilot", "krab"]
+    },
+    {
+      "id": "helicopter-autopilot", "name": "Helicopter Autopilot", "stage": "idea",
+      "blurb": "AtmosphereAutopilot-style flight control and interface, designed for Breaking Ground helicopters.",
+      "related": ["approach-autopilot", "krab"]
+    },
+    {
+      "id": "bring-them-home", "name": "Bring Them Home", "stage": "idea",
+      "blurb": "Lost kerbals are not respawned at the Astronaut Complex: a rescue mission sends you to where they went missing.",
+      "related": ["station-decommission"]
+    },
+    {
+      "id": "air-force", "name": "Contract Pack: Air Force", "stage": "idea",
+      "blurb": "Aircraft contracts for Contract Configurator in support of the space program: search and rescue, crew and cargo flights, high-G training, research flights.",
+      "related": ["station-decommission"]
     }
   ]
 }

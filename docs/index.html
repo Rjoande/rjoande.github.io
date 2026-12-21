@@ -65,6 +65,7 @@
   .chip:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
   .toggle[aria-pressed="true"] { border-color: var(--ok); color: var(--ok); }
   .toggle[aria-pressed="true"]::before { content: "\2713  "; }
+  .details-toggle { margin-left: auto; }
   .empty { color: var(--muted); margin: 32px 0; }
   .group { margin: 28px 0 40px; }
   .group h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em;
@@ -90,6 +91,38 @@
   .badge.ckan { color: var(--ok); border-color: var(--ok); }
   .badge.soon { color: var(--muted); border-style: dashed; }
   .meta { font-size: 12.5px; color: var(--muted); min-height: 1em; }
+  /* Details (Details switch): content tags in fixed order, like GitHub's language list, and download size */
+  .details { display: none; flex-direction: column; gap: 4px; font-size: 12.5px; }
+  body.show-details .details { display: flex; }
+  .tags { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+  .tag::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+                 margin-right: 5px; background: var(--c); }
+  .t-plugin { --c: #a371f7; } .t-config { --c: #3fb950; } .t-models { --c: #4c9dff; }
+  .t-textures { --c: #f0883e; } .t-scripts { --c: #39c5cf; } .t-audio { --c: #db61a2; }
+  .t-kspedia { --c: #d4a72c; }
+  .size { color: var(--muted); }
+  /* Development state: done (changelog) against Next and Later (roadmap) */
+  .dev { display: flex; flex-direction: column; gap: 3px; margin-top: 2px; }
+  .devbar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; background: var(--line); }
+  .seg.done { background: var(--accent2); }
+  .seg.next { background: repeating-linear-gradient(-45deg, var(--accent) 0 3px, transparent 3px 6px); }
+  .seg.later { background: transparent; }
+  .devtext { color: var(--muted); }
+  .devtext b { color: var(--text); font-weight: 600; }
+  /* Previews (On the drawing board): smaller, plainer cards without cover or links row */
+  .previews { margin: 28px 0 40px; }
+  .previews h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em;
+                 color: var(--muted); margin: 0 0 6px; border-bottom: 1px solid var(--line);
+                 padding-bottom: 8px; }
+  .previews .note { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+  .pgrid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .pcard { border: 1px dashed var(--line); border-radius: 12px; padding: 14px 16px;
+           display: flex; flex-direction: column; gap: 6px; background: transparent; }
+  .pcard h3 { margin: 0; font-size: 16px; }
+  .pcard h3 a { color: var(--text); }
+  .pcard p { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
+  .badge.stage { color: var(--accent2); border-color: var(--accent2); border-style: dashed; }
+  .badge.s-development { border-style: solid; }
   .links { display: flex; gap: 14px; font-size: 14px; padding-top: 6px; border-top: 1px solid var(--line); }
   footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top: 1px solid var(--line); }
   footer p { margin: 6px 0; }
@@ -114,6 +147,8 @@
         <button class="chip" data-filter="systems">Systems &amp; tools <span>3</span></button>
         <button class="chip toggle" id="ckan-only" aria-pressed="false"
                 title="Show only mods installable with CKAN">On CKAN only <span>10</span></button>
+        <button class="chip toggle details-toggle" id="details-toggle" aria-pressed="false"
+                title="Show what each mod contains and its download size">Details</button>
     </div>
 
     <section class="group" data-group="science">
@@ -126,6 +161,14 @@
           <div class="badges"><span class="badge ver" data-ver>v1.3.2</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
           <p>Refactored and localized science content for Kerbal Space Program.</p>
           <div class="meta"><span data-date>Updated 2026-12-02</span> · <span>MIT</span></div>
+          <div class="details">
+            <div class="tags"><span class="tag t-config" title="ModuleManager patches and config files">Config</span><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span></div>
+            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+              <div class="devbar"><span class="seg done" style="width:91.2%"></span><span class="seg later" style="width:8.8%"></span></div>
+              <div class="devtext"><b>More planned</b> · 31 done · 0 next · 3 later</div>
+            </div>
+            <div class="size">Download <span data-size>4.7 MB</span></div>
+          </div>
           <nav class="links">
             <a href="https://forum.kerbalspaceprogram.com/topic/230013-*">Forum thread</a>
             <a href="https://github.com/Rjoande/KerbalScienceOverhaul">GitHub</a>
@@ -140,6 +183,14 @@
           <div class="badges"><span class="badge ver" data-ver>v0.3.0</span><span class="badge beta" data-beta>beta</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
           <p>Science experiments take real time to complete, proportional to the science they yield.</p>
           <div class="meta"><span data-date>Updated 2026-12-12</span> · <span>MIT</span></div>
+          <div class="details">
+            <div class="tags"><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span><span class="tag t-config" title="ModuleManager patches and config files">Config</span></div>
+            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+              <div class="devbar"><span class="seg done" style="width:86.0%"></span><span class="seg next" style="width:2.3%"></span><span class="seg later" style="width:11.6%"></span></div>
+              <div class="devtext"><b>Active development</b> · 37 done · 1 next · 5 later</div>
+            </div>
+            <div class="size">Download <span data-size>85 KB</span></div>
+          </div>
           <nav class="links">
             <a href="https://forum.kerbalspaceprogram.com/topic/231557-*">Forum thread</a>
             <a href="https://github.com/Rjoande/TimeForScience">GitHub</a>
@@ -154,6 +205,14 @@
           <div class="badges"><span class="badge ver" data-ver>v1.2.1</span><span class="badge soon" title="CKAN listing in review">CKAN soon</span></div>
           <p>In-game reference pages for JNSQ and GEP: Delta-V map, PlanetWiki and antenna distances.</p>
           <div class="meta"><span data-date>Updated 2026-12-19</span> · <span>CC BY-NC-ND 4.0</span></div>
+          <div class="details">
+            <div class="tags"><span class="tag t-kspedia" title="KSPedia pages (asset bundles)">KSPedia</span></div>
+            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+              <div class="devbar"><span class="seg done" style="width:66.7%"></span><span class="seg next" style="width:33.3%"></span></div>
+              <div class="devtext"><b>Active development</b> · 8 done · 4 next · 0 later</div>
+            </div>
+            <div class="size">Download <span data-size>21 MB / 15 MB</span></div>
+          </div>
           <nav class="links">
             <a href="https://forum.kerbalspaceprogram.com/topic/229323-*">Forum thread</a>
             <a href="https://github.com/Rjoande/KSPedia-for-JNSQ">GitHub</a>
@@ -168,6 +227,14 @@
           <div class="badges"><span class="badge ver" data-ver>v1.0.2</span><span class="badge soon" title="CKAN listing in review">CKAN soon</span></div>
           <p>Gives JNSQ-Reborn&#x27;s bodies their stock internal names back, so science, contracts, Kerbal Konstructs, NavInstruments and saves keep working.</p>
           <div class="meta"><span data-date>Updated 2026-12-02</span> · <span>MIT</span></div>
+          <div class="details">
+            <div class="tags"><span class="tag t-config" title="ModuleManager patches and config files">Config</span></div>
+            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+              <div class="devbar"><span class="seg done" style="width:91.7%"></span><span class="seg later" style="width:8.3%"></span></div>
+              <div class="devtext"><b>More planned</b> · 11 done · 0 next · 1 later</div>
+            </div>
+            <div class="size">Download <span data-size>18 KB</span></div>
+          </div>
           <nav class="links">
             
             <a href="https://github.com/Rjoande/JNSQ-Reborn-StockNames">GitHub</a>
@@ -182,6 +249,14 @@
           <div class="badges"><span class="badge ver" data-ver>v1.0.0</span><span class="badge soon" title="CKAN listing in review">CKAN soon</span></div>
           <p>Add-on for Bases and Stations: evacuate and deorbit stations that have been in orbit for over a Kerbin year.</p>
           <div class="meta"><span data-date>Updated 2026-12-02</span> · <span>MIT</span></div>
+          <div class="details">
+            <div class="tags"><span class="tag t-config" title="ModuleManager patches and config files">Config</span></div>
+            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+              <div class="devbar"><span class="seg done" style="width:100.0%"></span></div>
+              <div class="devtext"><b>Feature-complete</b> · 3 done · 0 next · 0 later</div>
+            </div>
+            <div class="size">Download <span data-size>8 KB</span></div>
+          </div>
           <nav class="links">
             <a href="https://forum.kerbalspaceprogram.com/topic/232360-*">Forum thread</a>
             <a href="https://github.com/Rjoande/ContractPack-StationDecommission">GitHub</a>
@@ -201,6 +276,14 @@
           <div class="badges"><span class="badge ver" data-ver>v1.0.1</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
           <p>Realistic MAS IVAs for the Tantares Soyuz, Soyuz LOK, Progress and Mir/ISS modules.</p>
           <div class="meta"><span data-date>Updated 2026-11-21</span> · <span>MIT</span></div>
+          <div class="details">
+            <div class="tags"><span class="tag t-config" title="ModuleManager patches and config files">Config</span><span class="tag t-models" title="Part, prop or IVA models">Models</span><span class="tag t-textures" title="Texture files">Textures</span><span class="tag t-scripts" title="Lua or kOS scripts">Scripts</span></div>
+            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+              <div class="devbar"><span class="seg done" style="width:96.4%"></span><span class="seg later" style="width:3.6%"></span></div>
+              <div class="devtext"><b>More planned</b> · 27 done · 0 next · 1 later</div>
+            </div>
+            <div class="size">Download <span data-size>241 KB</span></div>
+          </div>
           <nav class="links">
             <a href="https://forum.kerbalspaceprogram.com/topic/228073-*">Forum thread</a>
             <a href="https://github.com/Rjoande/TantaresIVAExpansion">GitHub</a>
@@ -215,6 +298,14 @@
           <div class="badges"><span class="badge ver" data-ver>v1.5.0</span><span class="badge soon" title="CKAN listing in review">CKAN soon</span></div>
           <p>Functional IVAs for all 19 Airplane Plus cockpits, built with ASET props and MAS.</p>
           <div class="meta"><span data-date>Updated 2026-12-11</span></div>
+          <div class="details">
+            <div class="tags"><span class="tag t-config" title="ModuleManager patches and config files">Config</span><span class="tag t-models" title="Part, prop or IVA models">Models</span><span class="tag t-textures" title="Texture files">Textures</span></div>
+            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+              <div class="devbar"><span class="seg done" style="width:61.5%"></span><span class="seg next" style="width:7.7%"></span><span class="seg later" style="width:30.8%"></span></div>
+              <div class="devtext"><b>Active development</b> · 8 done · 1 next · 4 later</div>
+            </div>
+            <div class="size">Download <span data-size>1.9 MB</span></div>
+          </div>
           <nav class="links">
             <a href="https://forum.kerbalspaceprogram.com/topic/232330-*">Forum thread</a>
             <a href="https://github.com/Rjoande/Airplane-Plus-IVA-Pack">GitHub</a>
@@ -229,6 +320,14 @@
           <div class="badges"><span class="badge ver" data-ver>v0.4.3</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
           <p>A shared module bay for MAS screens: other mods plug their own pages into existing MFDs.</p>
           <div class="meta"><span data-date>Updated 2026-12-02</span> · <span>MIT</span></div>
+          <div class="details">
+            <div class="tags"><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span><span class="tag t-config" title="ModuleManager patches and config files">Config</span><span class="tag t-scripts" title="Lua or kOS scripts">Scripts</span></div>
+            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+              <div class="devbar"><span class="seg done" style="width:94.3%"></span><span class="seg later" style="width:5.7%"></span></div>
+              <div class="devtext"><b>More planned</b> · 33 done · 0 next · 2 later</div>
+            </div>
+            <div class="size">Download <span data-size>119 KB</span></div>
+          </div>
           <nav class="links">
             <a href="https://forum.kerbalspaceprogram.com/topic/231711-*">Forum thread</a>
             <a href="https://github.com/Rjoande/MFD-Extension">GitHub</a>
@@ -243,6 +342,14 @@
           <div class="badges"><span class="badge ver" data-ver>v0.2.6</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
           <p>Avionics-style telemetry panel: local time, day/night phase, sun position, atmosphere and position.</p>
           <div class="meta"><span data-date>Updated 2026-12-12</span> · <span>MIT</span></div>
+          <div class="details">
+            <div class="tags"><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span><span class="tag t-config" title="ModuleManager patches and config files">Config</span><span class="tag t-textures" title="Texture files">Textures</span></div>
+            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+              <div class="devbar"><span class="seg done" style="width:74.4%"></span><span class="seg next" style="width:2.3%"></span><span class="seg later" style="width:23.3%"></span></div>
+              <div class="devtext"><b>Active development</b> · 32 done · 1 next · 10 later</div>
+            </div>
+            <div class="size">Download <span data-size>142 KB</span></div>
+          </div>
           <nav class="links">
             <a href="https://forum.kerbalspaceprogram.com/topic/231631-*">Forum thread</a>
             <a href="https://github.com/Rjoande/SituationalAwareness">GitHub</a>
@@ -262,6 +369,14 @@
           <div class="badges"><span class="badge ver" data-ver>v0.5.6</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
           <p>Extends the Breaking Ground KAL-1000 controller with a full node-graph axis mixer.</p>
           <div class="meta"><span data-date>Updated 2026-12-12</span> · <span>MIT</span></div>
+          <div class="details">
+            <div class="tags"><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span><span class="tag t-config" title="ModuleManager patches and config files">Config</span><span class="tag t-models" title="Part, prop or IVA models">Models</span><span class="tag t-textures" title="Texture files">Textures</span></div>
+            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+              <div class="devbar"><span class="seg done" style="width:89.6%"></span><span class="seg next" style="width:2.1%"></span><span class="seg later" style="width:8.3%"></span></div>
+              <div class="devtext"><b>Active development</b> · 43 done · 1 next · 4 later</div>
+            </div>
+            <div class="size">Download <span data-size>321 KB</span></div>
+          </div>
           <nav class="links">
             <a href="https://forum.kerbalspaceprogram.com/topic/231467-*">Forum thread</a>
             <a href="https://github.com/Rjoande/KRAB">GitHub</a>
@@ -276,6 +391,14 @@
           <div class="badges"><span class="badge ver" data-ver>v0.3.4</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
           <p>Rebindable inputs and action groups past the stock limit of ten, transparently.</p>
           <div class="meta"><span data-date>Updated 2026-12-11</span> · <span>MIT</span></div>
+          <div class="details">
+            <div class="tags"><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span><span class="tag t-config" title="ModuleManager patches and config files">Config</span></div>
+            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+              <div class="devbar"><span class="seg done" style="width:84.1%"></span><span class="seg next" style="width:6.8%"></span><span class="seg later" style="width:9.1%"></span></div>
+              <div class="devtext"><b>Active development</b> · 37 done · 3 next · 4 later</div>
+            </div>
+            <div class="size">Download <span data-size>79 KB</span></div>
+          </div>
           <nav class="links">
             <a href="https://forum.kerbalspaceprogram.com/topic/231507-*">Forum thread</a>
             <a href="https://github.com/Rjoande/KRILL">GitHub</a>
@@ -290,6 +413,14 @@
           <div class="badges"><span class="badge ver" data-ver>v1.3.1</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
           <p>Configurable hotkeys for stock functions that have none, plus shortcuts for popular mods.</p>
           <div class="meta"><span data-date>Updated 2026-12-18</span> · <span>MIT</span></div>
+          <div class="details">
+            <div class="tags"><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span><span class="tag t-config" title="ModuleManager patches and config files">Config</span></div>
+            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+              <div class="devbar"><span class="seg done" style="width:72.7%"></span><span class="seg next" style="width:12.1%"></span><span class="seg later" style="width:15.2%"></span></div>
+              <div class="devtext"><b>Active development</b> · 24 done · 4 next · 5 later</div>
+            </div>
+            <div class="size">Download <span data-size>93 KB</span></div>
+          </div>
           <nav class="links">
             <a href="https://forum.kerbalspaceprogram.com/topic/231826-*">Forum thread</a>
             <a href="https://github.com/Rjoande/ELK">GitHub</a>
@@ -304,6 +435,14 @@
           <div class="badges"><span class="badge ver" data-ver>v1.2.1</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
           <p>Approach and landing controller for AtmosphereAutopilot, guided by NavInstruments.</p>
           <div class="meta"><span data-date>Updated 2026-12-12</span> · <span>GPL-3.0</span></div>
+          <div class="details">
+            <div class="tags"><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span></div>
+            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+              <div class="devbar"><span class="seg done" style="width:93.9%"></span><span class="seg next" style="width:3.0%"></span><span class="seg later" style="width:3.0%"></span></div>
+              <div class="devtext"><b>Active development</b> · 31 done · 1 next · 1 later</div>
+            </div>
+            <div class="size">Download <span data-size>79 KB</span></div>
+          </div>
           <nav class="links">
             <a href="https://forum.kerbalspaceprogram.com/topic/231869-*">Forum thread</a>
             <a href="https://github.com/Rjoande/ApproachAutopilot">GitHub</a>
@@ -323,6 +462,14 @@
           <div class="badges"><span class="badge ver" data-ver>v3.4.7</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
           <p>Realistic batteries: storage and power, chemistry-based variants, wear, heat and tech progression.</p>
           <div class="meta"><span data-date>Updated 2026-12-07</span> · <span>MIT</span></div>
+          <div class="details">
+            <div class="tags"><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span><span class="tag t-config" title="ModuleManager patches and config files">Config</span><span class="tag t-models" title="Part, prop or IVA models">Models</span><span class="tag t-textures" title="Texture files">Textures</span><span class="tag t-scripts" title="Lua or kOS scripts">Scripts</span></div>
+            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+              <div class="devbar"><span class="seg done" style="width:98.2%"></span><span class="seg later" style="width:1.8%"></span></div>
+              <div class="devtext"><b>More planned</b> · 162 done · 0 next · 3 later</div>
+            </div>
+            <div class="size">Download <span data-size>6.8 MB</span></div>
+          </div>
           <nav class="links">
             <a href="https://forum.kerbalspaceprogram.com/topic/227955-*">Forum thread</a>
             <a href="https://github.com/Rjoande/RealBattery">GitHub</a>
@@ -337,6 +484,14 @@
           <div class="badges"><span class="badge ver" data-ver>v0.3.0</span><span class="badge beta" data-beta>beta</span><span class="badge soon" title="CKAN listing in review">CKAN soon</span></div>
           <p>Holds your frame rate in flight by switching off or slowing down what you are not looking at.</p>
           <div class="meta"><span data-date>Updated 2026-12-20</span> · <span>MIT</span></div>
+          <div class="details">
+            <div class="tags"><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span><span class="tag t-config" title="ModuleManager patches and config files">Config</span></div>
+            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+              <div class="devbar"><span class="seg done" style="width:72.7%"></span><span class="seg later" style="width:27.3%"></span></div>
+              <div class="devtext"><b>More planned</b> · 8 done · 0 next · 3 later</div>
+            </div>
+            <div class="size">Download <span data-size>35 KB</span></div>
+          </div>
           <nav class="links">
             <a href="https://forum.kerbalspaceprogram.com/topic/232377-*">Forum thread</a>
             <a href="https://github.com/Rjoande/FPS-Throttle">GitHub</a>
@@ -348,16 +503,61 @@
         <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/230051-*"><img src="covers/nasa-countdown.jpg" alt="Kerbalized NASA Countdown banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
         <div class="body">
           <h3><a href="https://forum.kerbalspaceprogram.com/topic/230051-*">Kerbalized NASA Countdown</a></h3>
-          <div class="badges"><span class="badge ver" data-ver>v1.0.1</span></div>
+          <div class="badges"><span class="badge ver" data-ver>v1.0.2</span></div>
           <p>Kerbalized launch countdown audio packs for NASA CountDown, based on real mission recordings.</p>
-          <div class="meta"><span data-date>Updated 2026-09-24</span> · <span>MIT</span></div>
+          <div class="meta"><span data-date>Updated 2026-12-21</span> · <span>MIT</span></div>
+          <div class="details">
+            <div class="tags"><span class="tag t-audio" title="Sound files">Audio</span></div>
+            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+              <div class="devbar"><span class="seg done" style="width:55.6%"></span><span class="seg next" style="width:11.1%"></span><span class="seg later" style="width:33.3%"></span></div>
+              <div class="devtext"><b>Active development</b> · 5 done · 1 next · 3 later</div>
+            </div>
+            <div class="size">Download <span data-size>96 MB</span></div>
+          </div>
           <nav class="links">
             <a href="https://forum.kerbalspaceprogram.com/topic/230051-*">Forum thread</a>
             <a href="https://github.com/Rjoande/NASA_Countdown-Kerbalized">GitHub</a>
-            <a href="https://github.com/Rjoande/NASA_Countdown-Kerbalized/releases/tag/v1.0.1">Download</a>
+            <a href="https://github.com/Rjoande/NASA_Countdown-Kerbalized/releases/tag/v1.0.2">Download</a>
           </nav>
         </div>
       </article>
+      </div>
+    </section>
+
+    <section class="previews" id="previews">
+      <h2>On the drawing board</h2>
+      <p class="note">Ideas being explored, under working titles. No dates, no promises.</p>
+      <div class="pgrid">
+        <article class="pcard">
+          <div class="badges"><span class="badge stage s-development">In development</span></div>
+          <h3><a href="https://github.com/Rjoande/Fishbowl">Fishbowl</a></h3>
+          <p>Smoked window glass, opacity by kind of part and cabin lights seen through the windows. An add-on for ShineFix.</p>
+          <div class="meta">Related: Airplane Plus IVA Repacked</div>
+        </article>
+        <article class="pcard">
+          <div class="badges"><span class="badge stage s-idea">Idea</span></div>
+          <h3>Turboprop Autopilot</h3>
+          <p>Lets AtmosphereAutopilot&#x27;s speed control fly with Breaking Ground propellers and rotors, with a blade governor.</p>
+          <div class="meta">Related: Approach Autopilot, KRAB-9000</div>
+        </article>
+        <article class="pcard">
+          <div class="badges"><span class="badge stage s-idea">Idea</span></div>
+          <h3>Helicopter Autopilot</h3>
+          <p>AtmosphereAutopilot-style flight control and interface, designed for Breaking Ground helicopters.</p>
+          <div class="meta">Related: Approach Autopilot, KRAB-9000</div>
+        </article>
+        <article class="pcard">
+          <div class="badges"><span class="badge stage s-idea">Idea</span></div>
+          <h3>Bring Them Home</h3>
+          <p>Lost kerbals are not respawned at the Astronaut Complex: a rescue mission sends you to where they went missing.</p>
+          <div class="meta">Related: Contract Pack: Station Decommission</div>
+        </article>
+        <article class="pcard">
+          <div class="badges"><span class="badge stage s-idea">Idea</span></div>
+          <h3>Contract Pack: Air Force</h3>
+          <p>Aircraft contracts for Contract Configurator in support of the space program: search and rescue, crew and cargo flights, high-G training, research flights.</p>
+          <div class="meta">Related: Contract Pack: Station Decommission</div>
+        </article>
       </div>
     </section>
     <p class="empty" id="empty" hidden>No mods match these filters.</p>
@@ -365,7 +565,7 @@
     <footer>
       <p>These mods will always be free. If they brought you some joy and you feel like paying it forward,
          consider donating to <a href="https://www.msf.org/">Médecins Sans Frontières</a>.</p>
-      <p>Versions are read live from GitHub; page built 2026-12-21.</p>
+      <p>Versions are read live from GitHub; page built 2026-12-22.</p>
     </footer>
   </div>
 
@@ -388,6 +588,9 @@
       if (!g.hidden) shown += n;
     });
     document.getElementById('empty').hidden = shown > 0;
+    // previews only in the unfiltered view
+    const pv = document.getElementById('previews');
+    if (pv) pv.hidden = group !== 'all' || onlyCkan;
   }
   chips.forEach(c => c.addEventListener('click', () => {
     chips.forEach(x => x.classList.toggle('on', x === c));
@@ -399,9 +602,20 @@
     apply();
   });
 
+  // Details switch: remembered between visits
+  const detailsToggle = document.getElementById('details-toggle');
+  function setDetails(on) {
+    detailsToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+    document.body.classList.toggle('show-details', on);
+    try { localStorage.setItem('rj-details', on ? '1' : '0'); } catch (e) {}
+  }
+  try { if (localStorage.getItem('rj-details') === '1') setDetails(true); } catch (e) {}
+  detailsToggle.addEventListener('click', () =>
+    setDetails(detailsToggle.getAttribute('aria-pressed') !== 'true'));
+
   // Live release info from the GitHub API, cached for 6 hours; the built values stay on any failure.
   (async () => {
-    const KEY = 'rj-releases-2', TTL = 6 * 3600 * 1000;
+    const KEY = 'rj-releases-3', TTL = 6 * 3600 * 1000;
     let cache = {};
     try { cache = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
     const fresh = cache.t && Date.now() - cache.t < TTL;
@@ -417,7 +631,8 @@
           const j = (await r.json()).find(x => !x.draft);
           if (!j) return;
           data[repo] = { tag: j.tag_name, date: (j.published_at || '').slice(0, 10),
-                         beta: j.prerelease || /beta/i.test(j.name || '') };
+                         beta: j.prerelease || /beta/i.test(j.name || ''),
+                         sizes: (j.assets || []).map(a => a.size).filter(Boolean) };
         } catch (e) {}
       }));
       if (Object.keys(data).length) {
@@ -436,6 +651,13 @@
       } else if (!d.beta && beta) beta.remove();
       const date = card.querySelector('[data-date]');
       if (d.date) { date.textContent = 'Updated ' + d.date; date.hidden = false; }
+      const size = card.querySelector('[data-size]');
+      if (size && d.sizes && d.sizes.length) {
+        // decimal units, as in build.py
+        size.textContent = d.sizes.map(n => n >= 10e6 ? (n / 1e6).toFixed(0) + ' MB'
+          : n >= 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1e3)) + ' KB').join(' / ');
+        size.parentElement.hidden = false;
+      }
     }
   })();
 </script>

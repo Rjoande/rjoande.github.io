@@ -65,6 +65,7 @@
   .chip:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
   .toggle[aria-pressed="true"] { border-color: var(--ok); color: var(--ok); }
   .toggle[aria-pressed="true"]::before { content: "\2713  "; }
+  .details-toggle { margin-left: auto; }
   .empty { color: var(--muted); margin: 32px 0; }
   .group { margin: 28px 0 40px; }
   .group h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em;
@@ -90,6 +91,38 @@
   .badge.ckan { color: var(--ok); border-color: var(--ok); }
   .badge.soon { color: var(--muted); border-style: dashed; }
   .meta { font-size: 12.5px; color: var(--muted); min-height: 1em; }
+  /* Details (Details switch): content tags in fixed order, like GitHub's language list, and download size */
+  .details { display: none; flex-direction: column; gap: 4px; font-size: 12.5px; }
+  body.show-details .details { display: flex; }
+  .tags { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+  .tag::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+                 margin-right: 5px; background: var(--c); }
+  .t-plugin { --c: #a371f7; } .t-config { --c: #3fb950; } .t-models { --c: #4c9dff; }
+  .t-textures { --c: #f0883e; } .t-scripts { --c: #39c5cf; } .t-audio { --c: #db61a2; }
+  .t-kspedia { --c: #d4a72c; }
+  .size { color: var(--muted); }
+  /* Development state: done (changelog) against Next and Later (roadmap) */
+  .dev { display: flex; flex-direction: column; gap: 3px; margin-top: 2px; }
+  .devbar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; background: var(--line); }
+  .seg.done { background: var(--accent2); }
+  .seg.next { background: repeating-linear-gradient(-45deg, var(--accent) 0 3px, transparent 3px 6px); }
+  .seg.later { background: transparent; }
+  .devtext { color: var(--muted); }
+  .devtext b { color: var(--text); font-weight: 600; }
+  /* Previews (On the drawing board): smaller, plainer cards without cover or links row */
+  .previews { margin: 28px 0 40px; }
+  .previews h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em;
+                 color: var(--muted); margin: 0 0 6px; border-bottom: 1px solid var(--line);
+                 padding-bottom: 8px; }
+  .previews .note { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+  .pgrid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .pcard { border: 1px dashed var(--line); border-radius: 12px; padding: 14px 16px;
+           display: flex; flex-direction: column; gap: 6px; background: transparent; }
+  .pcard h3 { margin: 0; font-size: 16px; }
+  .pcard h3 a { color: var(--text); }
+  .pcard p { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
+  .badge.stage { color: var(--accent2); border-color: var(--accent2); border-style: dashed; }
+  .badge.s-development { border-style: solid; }
   .links { display: flex; gap: 14px; font-size: 14px; padding-top: 6px; border-top: 1px solid var(--line); }
   footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top: 1px solid var(--line); }
   footer p { margin: 6px 0; }
@@ -110,8 +143,11 @@
         {{CHIPS}}
         <button class="chip toggle" id="ckan-only" aria-pressed="false"
                 title="Show only mods installable with CKAN">On CKAN only <span>{{CKAN_COUNT}}</span></button>
+        <button class="chip toggle details-toggle" id="details-toggle" aria-pressed="false"
+                title="Show what each mod contains and its download size">Details</button>
     </div>
 {{SECTIONS}}
+{{PREVIEWS}}
     <p class="empty" id="empty" hidden>No mods match these filters.</p>
 
     <footer>
@@ -140,6 +176,9 @@
       if (!g.hidden) shown += n;
     });
     document.getElementById('empty').hidden = shown > 0;
+    // previews only in the unfiltered view
+    const pv = document.getElementById('previews');
+    if (pv) pv.hidden = group !== 'all' || onlyCkan;
   }
   chips.forEach(c => c.addEventListener('click', () => {
     chips.forEach(x => x.classList.toggle('on', x === c));
@@ -151,9 +190,20 @@
     apply();
   });
 
+  // Details switch: remembered between visits
+  const detailsToggle = document.getElementById('details-toggle');
+  function setDetails(on) {
+    detailsToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+    document.body.classList.toggle('show-details', on);
+    try { localStorage.setItem('rj-details', on ? '1' : '0'); } catch (e) {}
+  }
+  try { if (localStorage.getItem('rj-details') === '1') setDetails(true); } catch (e) {}
+  detailsToggle.addEventListener('click', () =>
+    setDetails(detailsToggle.getAttribute('aria-pressed') !== 'true'));
+
   // Live release info from the GitHub API, cached for 6 hours; the built values stay on any failure.
   (async () => {
-    const KEY = 'rj-releases-2', TTL = 6 * 3600 * 1000;
+    const KEY = 'rj-releases-3', TTL = 6 * 3600 * 1000;
     let cache = {};
     try { cache = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
     const fresh = cache.t && Date.now() - cache.t < TTL;
@@ -169,7 +219,8 @@
           const j = (await r.json()).find(x => !x.draft);
           if (!j) return;
           data[repo] = { tag: j.tag_name, date: (j.published_at || '').slice(0, 10),
-                         beta: j.prerelease || /beta/i.test(j.name || '') };
+                         beta: j.prerelease || /beta/i.test(j.name || ''),
+                         sizes: (j.assets || []).map(a => a.size).filter(Boolean) };
         } catch (e) {}
       }));
       if (Object.keys(data).length) {
@@ -188,6 +239,13 @@
       } else if (!d.beta && beta) beta.remove();
       const date = card.querySelector('[data-date]');
       if (d.date) { date.textContent = 'Updated ' + d.date; date.hidden = false; }
+      const size = card.querySelector('[data-size]');
+      if (size && d.sizes && d.sizes.length) {
+        // decimal units, as in build.py
+        size.textContent = d.sizes.map(n => n >= 10e6 ? (n / 1e6).toFixed(0) + ' MB'
+          : n >= 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1e3)) + ' KB').join(' / ');
+        size.parentElement.hidden = false;
+      }
     }
   })();
 </script>
