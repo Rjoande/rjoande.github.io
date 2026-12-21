@@ -1,133 +1,129 @@
-# rjoande.github.io — mods hub (GitHub Pages), forum banners and signature
+# rjoande.github.io — hub delle mod (GitHub Pages), banner e firma del forum
 
-Repo `Rjoande/rjoande.github.io`, cloned in `E:\Giochi\KSP\Mods\_mods-hub\`.
-It is maintained by **000_MASTER**, working directly here (decided on
-2026-12-20; before that it lived in `000_MASTER\tools\mods-hub\` with a
-robocopy mirror). Commits and pushes are the author's.
+Repo `Rjoande/rjoande.github.io`, clone in `E:\Giochi\KSP\Mods\_mods-hub\`.
+Lo gestisce **000_MASTER**, lavorando direttamente qui (decisione
+dell'utente del 2026-12-20; prima stava in `000_MASTER\tools\mods-hub\`
+con una copia robocopy). Commit e push restano dell'utente.
 
-Layout:
+Struttura:
 
-- `docs/` — **the published site** (GitHub Pages: `main`, folder
-  `/docs`): `index.html`, `.nojekyll`, `covers/`, `banners/`, `hero.jpg`, `og.jpg`. It is
-  generated, never edited by hand;
-- root — tools and data: `build.py`, `make_covers.py`,
+- `docs/` — **il sito pubblicato** (GitHub Pages: `main`, cartella
+  `/docs`): `index.html`, `.nojekyll`, `covers/`, `banners/`, `hero.jpg`, `og.jpg`. Si genera,
+  non si modifica a mano;
+- radice — strumenti e dati: `build.py`, `make_covers.py`,
   `make_banners.py`, `make_hero.py`, `make_forum_blocks.py`, `template.html`, `mods.json`,
   `covers.json`, `banners.json`, `you-may-also-like.json`, `art/`;
-- local only (`.gitignore`): `sources/` (copies of the cover sources,
-  ~84 MB), `prove/`, `forum-blocks.html`.
+- solo locali (`.gitignore`): `sources/` (copie delle sorgenti delle
+  copertine, ~84 MB), `prove/`, `forum-blocks.html`.
 
-A single data file, `mods.json`, produces:
+Un solo file di dati, `mods.json`, da cui escono:
 
-- `docs/` — the static site for `https://rjoande.github.io/`;
-- `signature.txt` — the forum signature, grouped by family, with the
-  "» All my mods" link to the hub.
+- `docs/` — il sito statico per `https://rjoande.github.io/`;
+- `signature.txt` — la firma del forum, raggruppata per famiglie, con il
+  link "» All my mods" all'hub.
 
-Started on 2026-12-20 (MASTER worklog, entries 66–69). Page text and this
-README are in English.
+Nato il 2026-12-20 (worklog di MASTER, voci 66–69). Testi della pagina in
+inglese; questo README in italiano.
 
-## Commands
+## Comandi
 
 ```
 python E:\Giochi\KSP\Mods\_mods-hub\build.py
 python E:\Giochi\KSP\Mods\_mods-hub\build.py --offline
 ```
 
-Without `--offline` the script reads through `gh` the newest release of
-every repo, **pre-releases included** (tag, date, beta if it is a
-pre-release or its name contains "beta"; the Download link points to that
-release), and the CKAN state (identifier found in `KSP-CKAN/CKAN-meta` →
-**CKAN** badge; missing → **CKAN soon**; empty list → no badge). On the
-published page the versions also update by themselves: the browser reads
-the releases again from the GitHub API (6-hour cache); if that fails, the
-build values stay. The CKAN state changes only with a new build.
-
-Besides the family filters, the **On CKAN only** switch shows only the mods
-with the CKAN badge (it combines with the family; the count is the build's).
-
-On the right, the **Details** switch (remembered between visits) shows on
-every card the content tags and the download size. The tags follow a fixed
-order of importance (Plugin, Config, Models, Textures, Scripts, Audio,
-KSPedia): the build derives them from which file types are in `GameData/`
-of the repo at the release tag, not from how much they weigh (`.dll`,
-`.cfg` outside `Localization/`, `.mu`, `.dds/.tga/.mbm/.jpg`, `.lua/.ks`,
-`.wav/.ogg`, `.ksp`; PNG, `.version` and text files do not count). The
-size is that of the release zips (several zips: separated by " / "), also
-read again by the browser. The build prints the tags used for every mod
-and flags the mods with no `GameData` in the repo (decided on 2026-12-21).
-
-The same block shows the **development state** (standard-mod §4.3): a bar
-with the items done (`CHANGELOG.md`: `## vX.Y.Z` sections and
-`[Unreleased]`, except `### Fixed`) against the items planned
-(`ROADMAP.md`: `## Next`, striped, and `## Later`), plus a label:
-*Active development* if Next has items, *More planned* if only Later has
-any, *Feature-complete* if nothing is planned (`- Nothing planned.` does
-not count). Both files are read from the `dev` branch, where the roadmap
-lives, and from the default branch if there is no `dev`; a mod without
-`ROADMAP.md` shows no bar. The state changes only with a new build.
+Senza `--offline` lo script legge con `gh` la release più recente di ogni
+repo, **pre-release comprese** (tag, data, beta se è pre-release o se il nome
+contiene "beta"; il link Download punta a quella release) e lo stato
+CKAN (identifier presente in `KSP-CKAN/CKAN-meta` → badge **CKAN**; assente →
+**CKAN soon**; lista vuota → nessun badge). Nella pagina pubblicata le
+versioni si aggiornano anche da sole: il browser rilegge le release dalle API
+di GitHub (cache di 6 ore); se non ci riesce restano i valori della build.
+Lo stato CKAN invece cambia solo rifacendo la build.
+Nella pagina, oltre ai filtri per famiglia, l'interruttore **On CKAN only**
+mostra solo le mod con badge CKAN (si combina con la famiglia; il numero è
+quello della build).
+A destra, l'interruttore **Details** (ricordato tra le visite) mostra in ogni
+scheda le etichette di contenuto e la dimensione del download. Le etichette
+hanno un ordine fisso d'importanza (Plugin, Config, Models, Textures, Scripts,
+Audio, KSPedia): la build le ricava da cosa c'è in `GameData/` del repo al tag
+della release, non da quanto pesa (`.dll`, `.cfg` fuori da `Localization/`,
+`.mu`, `.dds/.tga/.mbm/.jpg`, `.lua/.ks`, `.wav/.ogg`, `.ksp`; PNG, `.version`
+e testi non contano). La dimensione è quella degli zip della release (più zip:
+separati da " / "), riletta anche dal browser. La build stampa per ogni mod le
+etichette usate e segnala le mod senza `GameData` nel repo (decisione
+dell'utente del 2026-12-21).
+Nello stesso blocco c'è lo **stato di sviluppo** (standard §4.3): una barra
+con le voci fatte (`CHANGELOG.md`: sezioni `## vX.Y.Z` e `[Unreleased]`,
+tranne `### Fixed`) contro quelle previste (`ROADMAP.md`: `## Next`,
+tratteggiate, e `## Later`), più un'etichetta: *Active development* se Next
+ha voci, *More planned* se ne ha solo Later, *Feature-complete* se non c'è
+nulla (`- Nothing planned.` non conta). I due file si leggono dal branch
+`dev`, dove la roadmap vive, e dal branch principale se `dev` non c'è; una
+mod senza `ROADMAP.md` non mostra la barra. Lo stato si aggiorna solo
+rifacendo la build.
 
 ## `mods.json`
 
-- `groups`: the families, in page and signature order; `label` for the
-  page, `sig` for the signature.
-- `mods`: one entry per mod, in order within its family.
-  - `id`: file name of the cover (`docs/covers/<id>.jpg|png|webp`);
-  - `name` for the page, `sig` for the signature (today the signature
-    labels chosen on 2026-12-20);
-  - `thread`, `repo`, `ckan` (list of identifiers: `[]` if it does not go
-    on CKAN); `thread: null` for a mod without a thread of its own
-    (StockNames): the main link and the signature point to the repo, no
-    "Forum thread" link;
-  - `license`: `null` where it is unclear (APIP, NASA Countdown);
-  - `banner_fallback`: imgur URL of the banner used in the first posts
-    (found on the forum on 2026-12-20), used while the cover is missing;
-    `null` for Station Decommission, which has no banner;
-  - `cover_focus` (optional): CSS `object-position` of the cover, for
-    example `"50% 30%"`, if the 2:1 crop moves the subject;
-  - `blurb`: one sentence, from the repo and `.netkan` descriptions;
-  - `content` (optional): list of tags that replaces the computed ones,
-    in the wanted order (today KSO, KSPedia, NASA Countdown).
-- `previews`: the previews of the *On the drawing board* section, at the
-  bottom of the page (decided on 2026-12-21). A **hand-curated** list: the
-  build does not read `Ideas.md`. Only new mods go here; the future of an
-  existing mod belongs in its `ROADMAP.md`. Ideas for personal use,
-  private projects and work on other authors' mods (TweakScale, Hangar
-  Extender) stay out. Fields: `id`, `name` (working title), `stage`
-  (`idea`, `research`, `design`, `development`, like the incubator
-  phases), `blurb`, `related` (ids of mods in `mods`, optional), `link`
-  (optional, for example a forum discussion). A public mod with no release
-  yet (today Fishbowl) sits here with `stage: development` and `link` to
-  the repo; at its first release it moves to `mods`. The section shows only
-  with the *All* filter and without *On CKAN only*, and is left out of the
-  counts.
+- `groups`: le famiglie, nell'ordine della pagina e della firma; `label`
+  per la pagina, `sig` per la firma.
+- `mods`: una voce per mod, nell'ordine dentro la famiglia.
+  - `id`: nome del file della copertina (`docs/covers/<id>.jpg|png|webp`);
+  - `name` per la pagina, `sig` per la firma (oggi le etichette della firma
+    dell'utente del 2026-12-20);
+  - `thread`, `repo`, `ckan` (lista di identifier: `[]` se non va su CKAN);
+    `thread: null` per una mod senza thread proprio (StockNames): il link
+    principale e la firma puntano al repo, niente link "Forum thread";
+  - `license`: `null` dove non è chiara (APIP, NASA Countdown);
+  - `banner_fallback`: URL imgur del banner usato nei primi post (rilevato
+    sul forum il 2026-12-20), usato finché manca la copertina; `null` per
+    Station Decommission, che non ha un banner;
+  - `cover_focus` (facoltativo): `object-position` CSS della copertina,
+    per esempio `"50% 30%"`, se il taglio 2:1 sposta il soggetto;
+  - `blurb`: una frase in inglese, dalle descrizioni dei repo e dei `.netkan`.
+  - `content` (facoltativo): lista di etichette che sostituisce quelle
+    calcolate, nell'ordine voluto (oggi KSO, KSPedia, NASA Countdown).
+- `previews`: le anteprime della sezione *On the drawing board*, in fondo
+  alla pagina (decisione dell'utente del 2026-12-21). Lista **curata a
+  mano**: la build non legge `Ideas.md`. Ci vanno solo mod nuove; il futuro
+  di una mod esistente sta nel suo `ROADMAP.md`. Restano fuori le idee per uso
+  personale, i progetti privati e i lavori su mod di altri autori
+  (TweakScale, Hangar Extender). Campi: `id`, `name` (titolo provvisorio),
+  `stage` (`idea`, `research`, `design`, `development`, come le fasi
+  dell'incubatrice), `blurb` in inglese, `related` (id di mod in `mods`,
+  facoltativo), `link` (facoltativo, per esempio una discussione sul forum).
+  Una mod pubblica senza ancora una release (oggi Fishbowl) sta qui con
+  `stage: development` e `link` al repo; alla prima release passa in `mods`.
+  La sezione compare solo con il filtro *All* e senza *On CKAN only*, e non
+  entra nei conteggi.
 
-A new mod: an entry in `mods.json`, its cover (`covers.json`,
-`make_covers.py`), its banner (`banners.json`, `make_banners.py`),
-`build.py`; then commit and push (author) and the signature from
-`signature.txt`.
+Una mod nuova: una voce in `mods.json`, la sua copertina (`covers.json`,
+`make_covers.py`), il banner (`banners.json`, `make_banners.py`),
+`build.py`; poi commit e push (utente) e firma da `signature.txt`.
 
-## Covers and banners
+## Copertine e banner
 
-Two different images per mod (decided on 2026-12-20):
+Due immagini diverse per mod (decisione dell'utente del 2026-12-20):
 
-- **forum banner** (200x100, with the name): stays in the first posts,
-  where it is the only thing that identifies the mod;
-- **hub cover** (`docs/covers/<id>.jpg`, 800x400, 2:1, **no text**): the
-  card already has name and description, so the cover shows the mod
-  (screenshot, interface, mascot). Subject in the middle.
+- **banner del forum** (200x100, con il nome): restano nei primi post,
+  dove sono l'unica cosa che identifica la mod;
+- **copertina dell'hub** (`docs/covers/<id>.jpg`, 800x400, 2:1, **senza
+  testo**): la scheda ha già nome e descrizione, quindi la copertina mostra
+  la mod (screenshot, interfaccia, mascotte). Soggetto al centro.
 
-Without a cover the page uses the forum banner; without either, the name.
-The build lists the missing covers.
+Senza copertina la pagina usa il banner del forum; senza nessuno dei due,
+il nome. La build elenca le copertine mancanti.
 
-The cover sources are **copies owned by the hub** in `sources/`: the hub
-does not depend on the mod folders, which may move or delete their files.
-`covers.json` gives for every mod the file in `sources/`, where it was
-copied from (`origin`, path under `Mods\`), the centre of the 2:1 crop
-(`center`, 0..1: `[0.5, 0.0]` = aligned to the top) and `pixel` for pixel
-art.
-`overlays` (optional) places one or more interface screenshots over the
-cover, also copied into `sources/`: `box` = `[x, y, width]` as fractions
-of the cover, with rounded corners, a thin border and a shadow (example:
-KRILL, the mod's window over the illustration).
+Le sorgenti delle copertine sono **copie dell'hub** in `sources/`: l'hub
+non dipende dalle cartelle delle mod, che possono spostare o cancellare i
+loro file. `covers.json` dice per ogni mod il file in `sources/`, da dove
+è stato copiato (`origin`, percorso sotto `Mods\`), il centro del taglio
+2:1 (`center`, 0..1: `[0.5, 0.0]` = allineato in alto) e `pixel` per la
+pixel art.
+`overlays` (facoltativo) mette sopra la copertina uno o più screenshot
+dell'interfaccia, anche loro copiati in `sources/`: `box` = `[x, y,
+larghezza]` in frazioni della copertina, con angoli arrotondati, bordo
+sottile e ombra (esempio: KRILL, finestra della mod sopra l'illustrazione).
 
 ```
 python E:\Giochi\KSP\Mods\_mods-hub\make_covers.py
@@ -135,94 +131,94 @@ python E:\Giochi\KSP\Mods\_mods-hub\make_covers.py krab elk
 python E:\Giochi\KSP\Mods\_mods-hub\make_covers.py --import
 ```
 
-`--import` copies into `sources/` the missing `origin` files (it never
-overwrites): to change an image, remove the old copy, update
-`covers.json` and run it again. The covers in `docs/covers/` are always
-rebuilt from `sources/`, never by hand. `provino.jpg` (candidates of
-2026-12-20) and `copertine-prova.jpg` (the current covers side by side)
-are only for choosing.
+`--import` copia in `sources/` le `origin` che mancano (mai sovrascrive):
+per cambiare un'immagine si toglie la vecchia copia, si aggiorna
+`covers.json` e si rilancia. Le copertine in `docs/covers/` si rifanno
+sempre da `sources/`, mai a mano. `provino.jpg` (candidate del
+2026-12-20) e `copertine-prova.jpg` (le copertine attuali affiancate)
+servono solo a scegliere.
 
-`make_covers.py` can also crop the source (`crop`), clean it (`clean`:
-filled rectangles, and lines erased by interpolating the pixels on either
-side) and crop the overlays: full format in the docstring.
+`make_covers.py` sa anche ritagliare la sorgente (`crop`), ripulirla
+(`clean`: rettangoli riempiti e linee cancellate interpolando i pixel ai
+lati) e ritagliare le sovrapposizioni: formato completo nel docstring.
 
-**Trials** (`prove/`): same format in `prove/covers-prove.json`, output in
-`prove/`, not seen by the site:
+**Prove** (`prove/`): stesso formato in `prove/covers-prove.json`,
+uscita in `prove/`, il sito non le vede:
 
 ```
 python make_covers.py --config prove/covers-prove.json --out prove
 ```
 
-An approved trial moves into `covers.json` (same entry) and is rebuilt
-with `make_covers.py`. `prove/prove-affiancate.jpg` shows them together.
+Una prova approvata passa in `covers.json` (stessa voce) e si rifà con
+`make_covers.py`. `prove/prove-affiancate.jpg` le mostra insieme.
 
-As of 2026-12-20 all 16 mods have a cover. The author's artwork is in
-`art/` (`NCD.jpeg`, `RB.jpeg`). StockNames: a GitHub-style diff of the
-`JNSQKerbin` → `Kerbin` rename (real lines of
-`JNSQ-Reborn/Bodies/Kerbin.cfg`), generated by
-`art/make_stocknames_diff.py` into `art/StockNames-diff.png`. KSO: full
-screenshot of Taranis with the results window enlarged (kept this way by
-the author on 2026-12-20).
+Al 2026-12-20 tutte e 16 le mod hanno la copertina. Artwork dell'utente
+in `art/` (`NCD.jpeg`, `RB.jpeg`). StockNames: diff in stile GitHub del
+rinomino `JNSQKerbin` → `Kerbin` (righe vere di `JNSQ-Reborn/Bodies/Kerbin.cfg`),
+generato da `art/make_stocknames_diff.py` in `art/StockNames-diff.png`.
+KSO: screenshot intero di Taranis con la finestra dei risultati
+ingrandita (tenuta così dall'utente il 2026-12-20).
 
-## Header and link preview
+## Testata e anteprima dei link
 
-`make_hero.py` derives from a screenshot of the real install (copy in
-`sources/hero-shuttle-dawn.png`; origin and crops in the script's `HERO`
-dictionary):
+`make_hero.py` ricava da uno screenshot dell'install reale (copia in
+`sources/hero-shuttle-dawn.png`; origine e tagli nel dizionario `HERO`
+dello script):
 
-- `docs/hero.jpg` (2400x600, no text): header background; title and
-  subtitle are HTML, over two gradients from the template (dark on the
-  left, towards the page background at the bottom); on mobile the image
-  shifts to the right;
-- `docs/og.jpg` (1200x630, with title): preview of shared links
+- `docs/hero.jpg` (2400x600, senza testo): sfondo della testata; titolo e
+  sottotitolo sono HTML, sopra due sfumature del template (scura a sinistra,
+  verso il fondo pagina in basso); su mobile l'immagine si sposta a destra;
+- `docs/og.jpg` (1200x630, con titolo): anteprima dei link condivisi
   (`og:image`, `twitter:card`).
 
-Chosen on 2026-12-21: dawn seen from the shuttle cabin (screenshot1 of
-2026-12-21). To change it: new copy in `sources/`, update `HERO`, run
-`make_hero.py`, then `build.py`.
+Scelta dell'utente del 2026-12-21: alba vista dalla cabina dello shuttle
+(screenshot1 del 2026-12-21). Per cambiarla: nuova copia in `sources/`,
+`HERO` aggiornato, `make_hero.py`, poi `build.py`.
 
-## Forum banners
+## Banner del forum
 
-The banners of the "You may also like..." sections of the first posts
-(200x100) are served by the hub, `https://rjoande.github.io/banners/<id>.png`
-(decided on 2026-12-20): the forum embeds images from their original URL,
-without copying them (verified that day), so replacing a file updates every
-thread (GitHub Pages cache: 10 minutes). **Ids and paths never change
-again**: every thread links them.
+I banner delle sezioni "You may also like..." dei primi post (200x100)
+sono serviti dall'hub, `https://rjoande.github.io/banners/<id>.png`
+(decisione dell'utente del 2026-12-20): il forum incorpora le immagini
+dall'URL originale, senza copia (verificato quel giorno), quindi
+sostituire un file aggiorna tutti i thread (cache di GitHub Pages: 10
+minuti). **Id e percorsi non si cambiano più**: ogni thread li cita.
 
-`make_banners.py` derives them from the covers (`docs/covers/<id>.jpg`):
-black gradient at the bottom, white title, optional orange subtitle,
-square corners; texts in `banners.json`. Rebuild them after changing a
-cover:
+`make_banners.py` li ricava dalle copertine (`docs/covers/<id>.jpg`):
+sfumatura nera in basso, titolo bianco, sottotitolo arancione facoltativo,
+angoli retti; testi in `banners.json`. Rifarli dopo aver cambiato una
+copertina:
 
 ```
 python E:\Giochi\KSP\Mods\_mods-hub\make_banners.py
 python E:\Giochi\KSP\Mods\_mods-hub\make_banners.py krab elk
 ```
 
-Pairings per thread are in `you-may-also-like.json` (`now` = forum, `new` =
-proposal); `make_forum_blocks.py` writes `forum-blocks.html` (local, not
-published): one block per thread with the forum structure (H4, centred
-paragraph of clickable banners, link to the hub) and a **Copy** button
-that copies the block as formatted text.
+Abbinamenti per thread in `you-may-also-like.json` (`now` = forum, `new` =
+proposta); `make_forum_blocks.py` scrive `forum-blocks.html` (locale, non
+pubblicato): un blocco per thread con la struttura del forum (H4, paragrafo
+centrato di banner cliccabili, link all'hub) e il pulsante **Copia**, che
+copia il blocco come testo formattato.
 
-The old imgur banners (`banner_fallback` in `mods.json`) remain only as
-the page's fallback.
+I vecchi banner imgur (`banner_fallback` in `mods.json`) restano solo come
+riserva della pagina.
 
-## Publishing (author)
+## Pubblicazione (utente)
 
-Every update: MASTER regenerates `docs/` with the scripts, then the author
-commits and pushes to `main`. Pages serves `main` / `docs` (Settings →
-Pages → Deploy from a branch); public addresses do not depend on the
-folder (`/covers/…`, `/banners/…`).
+Ogni aggiornamento: MASTER rigenera `docs/` con gli script, poi l'utente
+fa commit e push su `main`. Pages serve `main` / `docs` (Settings → Pages
+→ Deploy from a branch); gli indirizzi pubblici non dipendono dalla
+cartella (`/covers/…`, `/banners/…`).
 
-**Coexistence with project Pages** (verified on 2026-12-20 with the
-GitHub API): the only other repo with Pages is RealBattery, a project page
-at `https://rjoande.github.io/RealBattery/` (`gh-pages` branch, no custom
-domain). The user site takes the root and project pages keep their paths.
-Rules:
+**Convivenza con le Pages di progetto** (verificato il 2026-12-20 con le
+API di GitHub): l'unico altro repo con Pages è RealBattery, pagina di
+progetto su `https://rjoande.github.io/RealBattery/` (ramo `gh-pages`,
+nessun dominio personalizzato). Il sito utente occupa la radice e le
+pagine di progetto restano sui loro percorsi. Regole:
 
-- never create in `docs/` a folder named after a repo that has Pages
-  (today `RealBattery/`), as it would overlap the project page's path;
-- do not give the user site a custom domain (`CNAME`) without thinking it
-  through: project pages would follow it and change address.
+- in `docs/` non creare mai una cartella con il nome di un repo che ha
+  Pages (oggi `RealBattery/`), perché si sovrapporrebbe al percorso
+  della pagina di progetto;
+- non dare al sito utente un dominio personalizzato (`CNAME`) senza
+  pensarci: le pagine di progetto lo seguirebbero e cambierebbero
+  indirizzo.
