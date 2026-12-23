@@ -245,6 +245,12 @@ il C-130 all'alba), con il pannello in alto a destra come nella testata. Alterna
 `prove/headers-sa.json`.
 Criteri: `000_MASTER\notes\immagini-forum.md`.
 
+Una mod senza copertina né banner (un'anteprima, come Fishbowl) mette in
+`headers.json` anche `source` (con `origin`), `title` e `sub`. Fishbowl
+(2026-12-23, richiesta della sua sessione, sottotitolo scelto dall'utente):
+scatto provvisorio dell'RF-16 Falco (`sources/fishbowl-falco.png`), da
+sostituire alla prima release con materiale fatto apposta, stesso URL.
+
 ## Pubblicazione (utente)
 
 Ogni aggiornamento: MASTER rigenera `docs/` con gli script, poi l'utente

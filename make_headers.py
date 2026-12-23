@@ -103,13 +103,18 @@ def main(argv):
             continue
         o = cfg[key]
         mod = o.get("id", key)
-        source = o.get("source", covers[mod]["source"])
-        if not (HERE / "sources" / source).is_file():
+        # A mod without a cover or a banner yet (a preview, e.g. Fishbowl) sets its own
+        # "source" and "title" (and "sub") in the headers file.
+        cover = covers.get(mod, {})
+        source = o.get("source", cover.get("source"))
+        title, sub = (o["title"], o.get("sub")) if "title" in o else labels[mod]
+        if not source or not (HERE / "sources" / source).is_file():
             print(f"{key}: missing sources/{source}")
             continue
-        header(source, covers[mod].get("pixel"), *labels[mod], o).save(
+        header(source, cover.get("pixel"), title, sub, o).save(
             out / f"{key}.jpg", quality=86, optimize=True)
-        print(f"{key:24} -> {out.relative_to(HERE).as_posix()}/{key}.jpg")
+        shown = out.relative_to(HERE).as_posix() if out.is_relative_to(HERE) else out.as_posix()
+        print(f"{key:24} -> {shown}/{key}.jpg")
 
 
 if __name__ == "__main__":

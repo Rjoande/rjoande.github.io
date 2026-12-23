@@ -1,5 +1,5 @@
 {
-  "_note": "Forum/README headers (1200x300) made by make_headers.py from the cover sources in covers.json; texts from banners.json. Served at https://rjoande.github.io/headers/<id>.jpg: ids and paths must stay stable. Optional per id: crop = [x0, y0, x1, y1] in source pixels; cx, cy = centre of the crop, 0..1; x0 = left edge of the picture; fade = width of its fade-in; source = another file in sources/ (origin = where it came from); overlays = mod windows on top, box = [x, y, width] in header pixels.",
+  "_note": "Forum/README headers (1200x300) made by make_headers.py from the cover sources in covers.json; texts from banners.json. Served at https://rjoande.github.io/headers/<id>.jpg: ids and paths must stay stable. Optional per id: crop = [x0, y0, x1, y1] in source pixels; cx, cy = centre of the crop, 0..1; x0 = left edge of the picture; fade = width of its fade-in; source = another file in sources/ (origin = where it came from); overlays = mod windows on top, box = [x, y, width] in header pixels; title, sub = texts for a mod not in banners.json (with source, for a mod not in covers.json).",
   "headers": {
     "kso":                    {},
     "timeforscience":         {"cy": 0.55},
@@ -16,6 +16,7 @@
     "approach-autopilot":     {},
     "realbattery":            {},
     "fps-throttle":           {"crop": [500, 0, 1920, 1080], "cy": 0.35},
-    "nasa-countdown":         {"cy": 0.35}
+    "nasa-countdown":         {"cy": 0.35},
+    "fishbowl":               {"source": "fishbowl-falco.png", "origin": "000_Testbed/archivio/_liberi/Fishbowl/20261211-install-reale/screenshot/20261211-2125-RF-16-Falco-senza-interfaccia.png", "crop": [1560, 560, 3840, 1630], "title": "Fishbowl", "sub": "Smoked windows and cabin lights"}
   }
 }
