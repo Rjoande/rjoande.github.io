@@ -190,19 +190,22 @@ def details(mod, info):
     titles = dict(CONTENT_TAGS)
     pills = "".join(f'<span class="tag t-{TAG_IDS[t]}" title="{esc(titles[t])}">{esc(t)}</span>'
                     for t in tags)
+    # Always present, hidden without a roadmap: the page script refills it from the repos
+    # (renderDev in template.html, same markup).
     state = (info or {}).get("dev")
-    devbar = ""
+    inner = ""
     if state:
         total = sum(state.values()) or 1
         outlook = ("Active development" if state["next"] else
                    "More planned" if state["later"] else "Feature-complete")
         segs = "".join(f'<span class="seg {k}" style="width:{100 * state[k] / total:.1f}%"></span>'
                        for k in ("done", "next", "later") if state[k])
-        devbar = f"""
-            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+        inner = f"""
               <div class="devbar">{segs}</div>
               <div class="devtext"><b>{outlook}</b> · {state['done']} done · {state['next']} next · {state['later']} later</div>
-            </div>"""
+            """
+    devbar = f"""
+            <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)"{'' if state else ' hidden'}>{inner}</div>"""
     sizes = (info or {}).get("sizes") or []
     size = " / ".join(fmt_size(n) for n in sizes)
     return f"""
@@ -234,9 +237,9 @@ def card(mod, data, info, ckan):
     else:
         badges.append('<span class="badge ver" data-ver hidden></span>')
     if ckan == "yes":
-        badges.append('<span class="badge ckan" title="Installable with CKAN">CKAN</span>')
+        badges.append('<span class="badge ckan" data-ckan-badge title="Installable with CKAN">CKAN</span>')
     elif ckan == "pending":
-        badges.append('<span class="badge soon" title="CKAN listing in review">CKAN soon</span>')
+        badges.append('<span class="badge soon" data-ckan-badge title="CKAN listing in review">CKAN soon</span>')
     meta = []
     if info and info["date"]:
         meta.append(f'<span data-date>Updated {esc(info["date"])}</span>')
@@ -245,7 +248,7 @@ def card(mod, data, info, ckan):
     if mod.get("license"):
         meta.append(f'<span>{esc(mod["license"])}</span>')
     return f"""
-      <article class="card" data-group="{esc(mod['group'])}" data-repo="{esc(mod['repo'])}" data-ckan="{esc(ckan or 'none')}">
+      <article class="card" data-group="{esc(mod['group'])}" data-repo="{esc(mod['repo'])}" data-ckan="{esc(ckan or 'none')}" data-ckan-ids="{esc(' '.join(mod['ckan']))}">
         <a class="visual" href="{esc(thread)}">{visual}</a>
         <div class="body">
           <h3><a href="{esc(thread)}">{esc(mod['name'])}</a></h3>

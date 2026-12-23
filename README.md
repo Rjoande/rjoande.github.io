@@ -39,7 +39,12 @@ CKAN (identifier presente in `KSP-CKAN/CKAN-meta` → badge **CKAN**; assente �
 **CKAN soon**; lista vuota → nessun badge). Nella pagina pubblicata le
 versioni si aggiornano anche da sole: il browser rilegge le release dalle API
 di GitHub (cache di 6 ore); se non ci riesce restano i valori della build.
-Lo stato CKAN invece cambia solo rifacendo la build.
+Anche lo stato CKAN si aggiorna da solo, ma solo in un verso: il browser
+ricontrolla su CKAN-meta (API di GitHub, cache di 6 ore) le sole mod con
+**CKAN soon**, e quando tutti i loro identifier ci sono mostra **CKAN**,
+aggiorna il numero di *On CKAN only* e il filtro. Una mod tolta da CKAN
+resta **CKAN** fino alla build successiva (scelta del
+2026-12-23, per non consumare il limite di 60 richieste l'ora delle API).
 Nella pagina, oltre ai filtri per famiglia, l'interruttore **On CKAN only**
 mostra solo le mod con badge CKAN (si combina con la famiglia; il numero è
 quello della build).
@@ -60,8 +65,15 @@ tratteggiate, e `## Later`), più un'etichetta: *Active development* se Next
 ha voci, *More planned* se ne ha solo Later, *Feature-complete* se non c'è
 nulla (`- Nothing planned.` non conta). I due file si leggono dal branch
 `dev`, dove la roadmap vive, e dal branch principale se `dev` non c'è; una
-mod senza `ROADMAP.md` non mostra la barra. Lo stato si aggiorna solo
-rifacendo la build.
+mod senza `ROADMAP.md` non mostra la barra. Lo stato si aggiorna anche da
+solo: il browser rilegge i due file da `raw.githubusercontent.com` (fuori
+dal limite delle API; GitHub limita anche questo indirizzo dal 2025-05-08,
+senza dire la soglia; cache di 1 ora) e rifà il conteggio con le stesse
+regole. Le regole sono scritte due volte, `count_items`/`dev_state` in
+`build.py` e `countItems`/`devState` in `template.html`: si cambiano insieme.
+Il blocco c'è sempre nella pagina, nascosto se alla build mancava la roadmap.
+Restano legati alla build solo le etichette di contenuto, che cambiano con
+una release, e le mod tolte da CKAN.
 
 ## `mods.json`
 
@@ -156,8 +168,15 @@ Al 2026-12-20 tutte e 16 le mod hanno la copertina. Artwork dell'utente
 in `art/` (`NCD.jpeg`, `RB.jpeg`). StockNames: diff in stile GitHub del
 rinomino `JNSQKerbin` → `Kerbin` (righe vere di `JNSQ-Reborn/Bodies/Kerbin.cfg`),
 generato da `art/make_stocknames_diff.py` in `art/StockNames-diff.png`.
-KSO: screenshot intero di Taranis con la finestra dei risultati
-ingrandita (tenuta così dall'utente il 2026-12-20).
+KSO e Time for Science: screenshot dell'install reale scelti dall'utente il
+2026-12-23 (KSO: nave con anello centrifugo in controluce, screenshot12;
+T4S: rover su terreno rossastro, screenshot21), con sopra la finestra della
+mod (risultati per KSO, finestra di T4S). Gli altri scatti della serie
+restano in `000_Testbed\risposte\_liberi\MASTER\20261223-install-reale\`.
+
+**Repertorio** (`sources/repertorio/`, solo locale): scatti dell'utente
+senza una destinazione, catalogati in `indice.md`. Guardare lì prima di
+chiedere screenshot nuovi.
 
 ## Testata e anteprima dei link
 

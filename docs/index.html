@@ -146,7 +146,7 @@
         <button class="chip" data-filter="controls">Controls &amp; flight <span>4</span></button>
         <button class="chip" data-filter="systems">Systems &amp; tools <span>3</span></button>
         <button class="chip toggle" id="ckan-only" aria-pressed="false"
-                title="Show only mods installable with CKAN">On CKAN only <span>10</span></button>
+                title="Show only mods installable with CKAN">On CKAN only <span id="ckan-count">10</span></button>
         <button class="chip toggle details-toggle" id="details-toggle" aria-pressed="false"
                 title="Show what each mod contains and its download size">Details</button>
     </div>
@@ -154,16 +154,16 @@
     <section class="group" data-group="science">
       <h2>Science &amp; career</h2>
       <div class="grid">
-      <article class="card" data-group="science" data-repo="KerbalScienceOverhaul" data-ckan="yes">
+      <article class="card" data-group="science" data-repo="KerbalScienceOverhaul" data-ckan="yes" data-ckan-ids="KerbalScienceOverhaul">
         <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/230013-*"><img src="covers/kso.jpg" alt="Kerbal Science Overhaul banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
         <div class="body">
           <h3><a href="https://forum.kerbalspaceprogram.com/topic/230013-*">Kerbal Science Overhaul</a></h3>
-          <div class="badges"><span class="badge ver" data-ver>v1.3.2</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
+          <div class="badges"><span class="badge ver" data-ver>v1.3.2</span><span class="badge ckan" data-ckan-badge title="Installable with CKAN">CKAN</span></div>
           <p>Refactored and localized science content for Kerbal Space Program.</p>
           <div class="meta"><span data-date>Updated 2026-12-02</span> · <span>MIT</span></div>
           <div class="details">
             <div class="tags"><span class="tag t-config" title="ModuleManager patches and config files">Config</span><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span></div>
-            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+            <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
               <div class="devbar"><span class="seg done" style="width:91.2%"></span><span class="seg later" style="width:8.8%"></span></div>
               <div class="devtext"><b>More planned</b> · 31 done · 0 next · 3 later</div>
             </div>
@@ -176,16 +176,16 @@
           </nav>
         </div>
       </article>
-      <article class="card" data-group="science" data-repo="TimeForScience" data-ckan="yes">
+      <article class="card" data-group="science" data-repo="TimeForScience" data-ckan="yes" data-ckan-ids="TimeForScience">
         <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/231557-*"><img src="covers/timeforscience.jpg" alt="Time for Science! banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
         <div class="body">
           <h3><a href="https://forum.kerbalspaceprogram.com/topic/231557-*">Time for Science!</a></h3>
-          <div class="badges"><span class="badge ver" data-ver>v0.3.0</span><span class="badge beta" data-beta>beta</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
+          <div class="badges"><span class="badge ver" data-ver>v0.3.0</span><span class="badge beta" data-beta>beta</span><span class="badge ckan" data-ckan-badge title="Installable with CKAN">CKAN</span></div>
           <p>Science experiments take real time to complete, proportional to the science they yield.</p>
           <div class="meta"><span data-date>Updated 2026-12-12</span> · <span>MIT</span></div>
           <div class="details">
             <div class="tags"><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span><span class="tag t-config" title="ModuleManager patches and config files">Config</span></div>
-            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+            <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
               <div class="devbar"><span class="seg done" style="width:86.0%"></span><span class="seg next" style="width:2.3%"></span><span class="seg later" style="width:11.6%"></span></div>
               <div class="devtext"><b>Active development</b> · 37 done · 1 next · 5 later</div>
             </div>
@@ -198,16 +198,16 @@
           </nav>
         </div>
       </article>
-      <article class="card" data-group="science" data-repo="KSPedia-for-JNSQ" data-ckan="pending">
+      <article class="card" data-group="science" data-repo="KSPedia-for-JNSQ" data-ckan="pending" data-ckan-ids="JNSQ-KSPedia JNSQ-GEP-KSPedia">
         <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/229323-*"><img src="covers/kspedia-jnsq.jpg" alt="KSPedia for JNSQ/GEP banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
         <div class="body">
           <h3><a href="https://forum.kerbalspaceprogram.com/topic/229323-*">KSPedia for JNSQ/GEP</a></h3>
-          <div class="badges"><span class="badge ver" data-ver>v1.2.1</span><span class="badge soon" title="CKAN listing in review">CKAN soon</span></div>
+          <div class="badges"><span class="badge ver" data-ver>v1.2.1</span><span class="badge soon" data-ckan-badge title="CKAN listing in review">CKAN soon</span></div>
           <p>In-game reference pages for JNSQ and GEP: Delta-V map, PlanetWiki and antenna distances.</p>
           <div class="meta"><span data-date>Updated 2026-12-19</span> · <span>CC BY-NC-ND 4.0</span></div>
           <div class="details">
             <div class="tags"><span class="tag t-kspedia" title="KSPedia pages (asset bundles)">KSPedia</span></div>
-            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+            <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
               <div class="devbar"><span class="seg done" style="width:66.7%"></span><span class="seg next" style="width:33.3%"></span></div>
               <div class="devtext"><b>Active development</b> · 8 done · 4 next · 0 later</div>
             </div>
@@ -220,16 +220,16 @@
           </nav>
         </div>
       </article>
-      <article class="card" data-group="science" data-repo="JNSQ-Reborn-StockNames" data-ckan="pending">
+      <article class="card" data-group="science" data-repo="JNSQ-Reborn-StockNames" data-ckan="pending" data-ckan-ids="JNSQ-Reborn-StockNames">
         <a class="visual" href="https://github.com/Rjoande/JNSQ-Reborn-StockNames"><img src="covers/jnsq-stocknames.jpg" alt="JNSQ-Reborn StockNames banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
         <div class="body">
           <h3><a href="https://github.com/Rjoande/JNSQ-Reborn-StockNames">JNSQ-Reborn StockNames</a></h3>
-          <div class="badges"><span class="badge ver" data-ver>v1.0.2</span><span class="badge soon" title="CKAN listing in review">CKAN soon</span></div>
+          <div class="badges"><span class="badge ver" data-ver>v1.0.2</span><span class="badge soon" data-ckan-badge title="CKAN listing in review">CKAN soon</span></div>
           <p>Gives JNSQ-Reborn&#x27;s bodies their stock internal names back, so science, contracts, Kerbal Konstructs, NavInstruments and saves keep working.</p>
           <div class="meta"><span data-date>Updated 2026-12-02</span> · <span>MIT</span></div>
           <div class="details">
             <div class="tags"><span class="tag t-config" title="ModuleManager patches and config files">Config</span></div>
-            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+            <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
               <div class="devbar"><span class="seg done" style="width:91.7%"></span><span class="seg later" style="width:8.3%"></span></div>
               <div class="devtext"><b>More planned</b> · 11 done · 0 next · 1 later</div>
             </div>
@@ -242,18 +242,18 @@
           </nav>
         </div>
       </article>
-      <article class="card" data-group="science" data-repo="ContractPack-StationDecommission" data-ckan="pending">
+      <article class="card" data-group="science" data-repo="ContractPack-StationDecommission" data-ckan="pending" data-ckan-ids="ContractConfigurator-StationDecommission">
         <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/232360-*"><img src="covers/station-decommission.jpg" alt="Contract Pack: Station Decommission banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
         <div class="body">
           <h3><a href="https://forum.kerbalspaceprogram.com/topic/232360-*">Contract Pack: Station Decommission</a></h3>
-          <div class="badges"><span class="badge ver" data-ver>v1.0.0</span><span class="badge soon" title="CKAN listing in review">CKAN soon</span></div>
+          <div class="badges"><span class="badge ver" data-ver>v1.0.0</span><span class="badge soon" data-ckan-badge title="CKAN listing in review">CKAN soon</span></div>
           <p>Add-on for Bases and Stations: evacuate and deorbit stations that have been in orbit for over a Kerbin year.</p>
           <div class="meta"><span data-date>Updated 2026-12-02</span> · <span>MIT</span></div>
           <div class="details">
             <div class="tags"><span class="tag t-config" title="ModuleManager patches and config files">Config</span></div>
-            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
-              <div class="devbar"><span class="seg done" style="width:100.0%"></span></div>
-              <div class="devtext"><b>Feature-complete</b> · 3 done · 0 next · 0 later</div>
+            <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
+              <div class="devbar"><span class="seg done" style="width:60.0%"></span><span class="seg later" style="width:40.0%"></span></div>
+              <div class="devtext"><b>More planned</b> · 3 done · 0 next · 2 later</div>
             </div>
             <div class="size">Download <span data-size>8 KB</span></div>
           </div>
@@ -269,16 +269,16 @@
     <section class="group" data-group="cockpit">
       <h2>Cockpits &amp; avionics</h2>
       <div class="grid">
-      <article class="card" data-group="cockpit" data-repo="TantaresIVAExpansion" data-ckan="yes">
+      <article class="card" data-group="cockpit" data-repo="TantaresIVAExpansion" data-ckan="yes" data-ckan-ids="TantaresIVAExpansion">
         <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/228073-*"><img src="covers/tantares-iva.jpg" alt="Tantares IVA Expansion banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
         <div class="body">
           <h3><a href="https://forum.kerbalspaceprogram.com/topic/228073-*">Tantares IVA Expansion</a></h3>
-          <div class="badges"><span class="badge ver" data-ver>v1.0.1</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
+          <div class="badges"><span class="badge ver" data-ver>v1.0.1</span><span class="badge ckan" data-ckan-badge title="Installable with CKAN">CKAN</span></div>
           <p>Realistic MAS IVAs for the Tantares Soyuz, Soyuz LOK, Progress and Mir/ISS modules.</p>
           <div class="meta"><span data-date>Updated 2026-11-21</span> · <span>MIT</span></div>
           <div class="details">
             <div class="tags"><span class="tag t-config" title="ModuleManager patches and config files">Config</span><span class="tag t-models" title="Part, prop or IVA models">Models</span><span class="tag t-textures" title="Texture files">Textures</span><span class="tag t-scripts" title="Lua or kOS scripts">Scripts</span></div>
-            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+            <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
               <div class="devbar"><span class="seg done" style="width:96.4%"></span><span class="seg later" style="width:3.6%"></span></div>
               <div class="devtext"><b>More planned</b> · 27 done · 0 next · 1 later</div>
             </div>
@@ -291,16 +291,16 @@
           </nav>
         </div>
       </article>
-      <article class="card" data-group="cockpit" data-repo="Airplane-Plus-IVA-Pack" data-ckan="pending">
+      <article class="card" data-group="cockpit" data-repo="Airplane-Plus-IVA-Pack" data-ckan="pending" data-ckan-ids="Airplane-Plus-Iva-Pack">
         <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/232330-*"><img src="covers/airplane-plus-iva.jpg" alt="Airplane Plus IVA Repacked banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
         <div class="body">
           <h3><a href="https://forum.kerbalspaceprogram.com/topic/232330-*">Airplane Plus IVA Repacked</a></h3>
-          <div class="badges"><span class="badge ver" data-ver>v1.5.0</span><span class="badge soon" title="CKAN listing in review">CKAN soon</span></div>
+          <div class="badges"><span class="badge ver" data-ver>v1.5.0</span><span class="badge soon" data-ckan-badge title="CKAN listing in review">CKAN soon</span></div>
           <p>Functional IVAs for all 19 Airplane Plus cockpits, built with ASET props and MAS.</p>
           <div class="meta"><span data-date>Updated 2026-12-11</span></div>
           <div class="details">
             <div class="tags"><span class="tag t-config" title="ModuleManager patches and config files">Config</span><span class="tag t-models" title="Part, prop or IVA models">Models</span><span class="tag t-textures" title="Texture files">Textures</span></div>
-            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+            <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
               <div class="devbar"><span class="seg done" style="width:61.5%"></span><span class="seg next" style="width:7.7%"></span><span class="seg later" style="width:30.8%"></span></div>
               <div class="devtext"><b>Active development</b> · 8 done · 1 next · 4 later</div>
             </div>
@@ -313,16 +313,16 @@
           </nav>
         </div>
       </article>
-      <article class="card" data-group="cockpit" data-repo="MFD-Extension" data-ckan="yes">
+      <article class="card" data-group="cockpit" data-repo="MFD-Extension" data-ckan="yes" data-ckan-ids="MFDExtension">
         <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/231711-*"><img src="covers/mfd-extension.jpg" alt="MFD Extension banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
         <div class="body">
           <h3><a href="https://forum.kerbalspaceprogram.com/topic/231711-*">MFD Extension</a></h3>
-          <div class="badges"><span class="badge ver" data-ver>v0.4.3</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
+          <div class="badges"><span class="badge ver" data-ver>v0.4.3</span><span class="badge ckan" data-ckan-badge title="Installable with CKAN">CKAN</span></div>
           <p>A shared module bay for MAS screens: other mods plug their own pages into existing MFDs.</p>
           <div class="meta"><span data-date>Updated 2026-12-02</span> · <span>MIT</span></div>
           <div class="details">
             <div class="tags"><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span><span class="tag t-config" title="ModuleManager patches and config files">Config</span><span class="tag t-scripts" title="Lua or kOS scripts">Scripts</span></div>
-            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+            <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
               <div class="devbar"><span class="seg done" style="width:94.3%"></span><span class="seg later" style="width:5.7%"></span></div>
               <div class="devtext"><b>More planned</b> · 33 done · 0 next · 2 later</div>
             </div>
@@ -335,16 +335,16 @@
           </nav>
         </div>
       </article>
-      <article class="card" data-group="cockpit" data-repo="SituationalAwareness" data-ckan="yes">
+      <article class="card" data-group="cockpit" data-repo="SituationalAwareness" data-ckan="yes" data-ckan-ids="SituationalAwareness">
         <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/231631-*"><img src="covers/situational-awareness.jpg" alt="Situational Awareness banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
         <div class="body">
           <h3><a href="https://forum.kerbalspaceprogram.com/topic/231631-*">Situational Awareness</a></h3>
-          <div class="badges"><span class="badge ver" data-ver>v0.2.6</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
+          <div class="badges"><span class="badge ver" data-ver>v0.2.6</span><span class="badge ckan" data-ckan-badge title="Installable with CKAN">CKAN</span></div>
           <p>Avionics-style telemetry panel: local time, day/night phase, sun position, atmosphere and position.</p>
           <div class="meta"><span data-date>Updated 2026-12-12</span> · <span>MIT</span></div>
           <div class="details">
             <div class="tags"><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span><span class="tag t-config" title="ModuleManager patches and config files">Config</span><span class="tag t-textures" title="Texture files">Textures</span></div>
-            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+            <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
               <div class="devbar"><span class="seg done" style="width:74.4%"></span><span class="seg next" style="width:2.3%"></span><span class="seg later" style="width:23.3%"></span></div>
               <div class="devtext"><b>Active development</b> · 32 done · 1 next · 10 later</div>
             </div>
@@ -362,16 +362,16 @@
     <section class="group" data-group="controls">
       <h2>Controls &amp; flight</h2>
       <div class="grid">
-      <article class="card" data-group="controls" data-repo="KRAB" data-ckan="yes">
+      <article class="card" data-group="controls" data-repo="KRAB" data-ckan="yes" data-ckan-ids="KRAB">
         <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/231467-*"><img src="covers/krab.jpg" alt="KRAB-9000 banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
         <div class="body">
           <h3><a href="https://forum.kerbalspaceprogram.com/topic/231467-*">KRAB-9000</a></h3>
-          <div class="badges"><span class="badge ver" data-ver>v0.5.6</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
+          <div class="badges"><span class="badge ver" data-ver>v0.5.6</span><span class="badge ckan" data-ckan-badge title="Installable with CKAN">CKAN</span></div>
           <p>Extends the Breaking Ground KAL-1000 controller with a full node-graph axis mixer.</p>
           <div class="meta"><span data-date>Updated 2026-12-12</span> · <span>MIT</span></div>
           <div class="details">
             <div class="tags"><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span><span class="tag t-config" title="ModuleManager patches and config files">Config</span><span class="tag t-models" title="Part, prop or IVA models">Models</span><span class="tag t-textures" title="Texture files">Textures</span></div>
-            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+            <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
               <div class="devbar"><span class="seg done" style="width:89.6%"></span><span class="seg next" style="width:2.1%"></span><span class="seg later" style="width:8.3%"></span></div>
               <div class="devtext"><b>Active development</b> · 43 done · 1 next · 4 later</div>
             </div>
@@ -384,16 +384,16 @@
           </nav>
         </div>
       </article>
-      <article class="card" data-group="controls" data-repo="KRILL" data-ckan="yes">
+      <article class="card" data-group="controls" data-repo="KRILL" data-ckan="yes" data-ckan-ids="KRILL">
         <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/231507-*"><img src="covers/krill.jpg" alt="KRILL banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
         <div class="body">
           <h3><a href="https://forum.kerbalspaceprogram.com/topic/231507-*">KRILL</a></h3>
-          <div class="badges"><span class="badge ver" data-ver>v0.3.4</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
+          <div class="badges"><span class="badge ver" data-ver>v0.3.4</span><span class="badge ckan" data-ckan-badge title="Installable with CKAN">CKAN</span></div>
           <p>Rebindable inputs and action groups past the stock limit of ten, transparently.</p>
           <div class="meta"><span data-date>Updated 2026-12-11</span> · <span>MIT</span></div>
           <div class="details">
             <div class="tags"><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span><span class="tag t-config" title="ModuleManager patches and config files">Config</span></div>
-            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+            <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
               <div class="devbar"><span class="seg done" style="width:84.1%"></span><span class="seg next" style="width:6.8%"></span><span class="seg later" style="width:9.1%"></span></div>
               <div class="devtext"><b>Active development</b> · 37 done · 3 next · 4 later</div>
             </div>
@@ -406,16 +406,16 @@
           </nav>
         </div>
       </article>
-      <article class="card" data-group="controls" data-repo="ELK" data-ckan="yes">
+      <article class="card" data-group="controls" data-repo="ELK" data-ckan="yes" data-ckan-ids="ELK">
         <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/231826-*"><img src="covers/elk.jpg" alt="ELK - Extended Logic Keys banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
         <div class="body">
           <h3><a href="https://forum.kerbalspaceprogram.com/topic/231826-*">ELK - Extended Logic Keys</a></h3>
-          <div class="badges"><span class="badge ver" data-ver>v1.3.1</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
+          <div class="badges"><span class="badge ver" data-ver>v1.3.1</span><span class="badge ckan" data-ckan-badge title="Installable with CKAN">CKAN</span></div>
           <p>Configurable hotkeys for stock functions that have none, plus shortcuts for popular mods.</p>
           <div class="meta"><span data-date>Updated 2026-12-18</span> · <span>MIT</span></div>
           <div class="details">
             <div class="tags"><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span><span class="tag t-config" title="ModuleManager patches and config files">Config</span></div>
-            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+            <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
               <div class="devbar"><span class="seg done" style="width:72.7%"></span><span class="seg next" style="width:12.1%"></span><span class="seg later" style="width:15.2%"></span></div>
               <div class="devtext"><b>Active development</b> · 24 done · 4 next · 5 later</div>
             </div>
@@ -428,16 +428,16 @@
           </nav>
         </div>
       </article>
-      <article class="card" data-group="controls" data-repo="ApproachAutopilot" data-ckan="yes">
+      <article class="card" data-group="controls" data-repo="ApproachAutopilot" data-ckan="yes" data-ckan-ids="ApproachAutopilot">
         <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/231869-*"><img src="covers/approach-autopilot.jpg" alt="Approach Autopilot banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
         <div class="body">
           <h3><a href="https://forum.kerbalspaceprogram.com/topic/231869-*">Approach Autopilot</a></h3>
-          <div class="badges"><span class="badge ver" data-ver>v1.2.1</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
+          <div class="badges"><span class="badge ver" data-ver>v1.2.1</span><span class="badge ckan" data-ckan-badge title="Installable with CKAN">CKAN</span></div>
           <p>Approach and landing controller for AtmosphereAutopilot, guided by NavInstruments.</p>
           <div class="meta"><span data-date>Updated 2026-12-12</span> · <span>GPL-3.0</span></div>
           <div class="details">
             <div class="tags"><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span></div>
-            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+            <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
               <div class="devbar"><span class="seg done" style="width:93.9%"></span><span class="seg next" style="width:3.0%"></span><span class="seg later" style="width:3.0%"></span></div>
               <div class="devtext"><b>Active development</b> · 31 done · 1 next · 1 later</div>
             </div>
@@ -455,16 +455,16 @@
     <section class="group" data-group="systems">
       <h2>Systems &amp; tools</h2>
       <div class="grid">
-      <article class="card" data-group="systems" data-repo="RealBattery" data-ckan="yes">
+      <article class="card" data-group="systems" data-repo="RealBattery" data-ckan="yes" data-ckan-ids="RealBattery">
         <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/227955-*"><img src="covers/realbattery.jpg" alt="RealBattery Recharged banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
         <div class="body">
           <h3><a href="https://forum.kerbalspaceprogram.com/topic/227955-*">RealBattery Recharged</a></h3>
-          <div class="badges"><span class="badge ver" data-ver>v3.4.7</span><span class="badge ckan" title="Installable with CKAN">CKAN</span></div>
+          <div class="badges"><span class="badge ver" data-ver>v3.4.7</span><span class="badge ckan" data-ckan-badge title="Installable with CKAN">CKAN</span></div>
           <p>Realistic batteries: storage and power, chemistry-based variants, wear, heat and tech progression.</p>
           <div class="meta"><span data-date>Updated 2026-12-07</span> · <span>MIT</span></div>
           <div class="details">
             <div class="tags"><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span><span class="tag t-config" title="ModuleManager patches and config files">Config</span><span class="tag t-models" title="Part, prop or IVA models">Models</span><span class="tag t-textures" title="Texture files">Textures</span><span class="tag t-scripts" title="Lua or kOS scripts">Scripts</span></div>
-            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+            <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
               <div class="devbar"><span class="seg done" style="width:98.2%"></span><span class="seg later" style="width:1.8%"></span></div>
               <div class="devtext"><b>More planned</b> · 162 done · 0 next · 3 later</div>
             </div>
@@ -477,16 +477,16 @@
           </nav>
         </div>
       </article>
-      <article class="card" data-group="systems" data-repo="FPS-Throttle" data-ckan="pending">
+      <article class="card" data-group="systems" data-repo="FPS-Throttle" data-ckan="pending" data-ckan-ids="FPSThrottle">
         <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/232377-*"><img src="covers/fps-throttle.jpg" alt="FPS Throttle banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
         <div class="body">
           <h3><a href="https://forum.kerbalspaceprogram.com/topic/232377-*">FPS Throttle</a></h3>
-          <div class="badges"><span class="badge ver" data-ver>v0.3.0</span><span class="badge beta" data-beta>beta</span><span class="badge soon" title="CKAN listing in review">CKAN soon</span></div>
+          <div class="badges"><span class="badge ver" data-ver>v0.3.0</span><span class="badge beta" data-beta>beta</span><span class="badge soon" data-ckan-badge title="CKAN listing in review">CKAN soon</span></div>
           <p>Holds your frame rate in flight by switching off or slowing down what you are not looking at.</p>
           <div class="meta"><span data-date>Updated 2026-12-20</span> · <span>MIT</span></div>
           <div class="details">
             <div class="tags"><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span><span class="tag t-config" title="ModuleManager patches and config files">Config</span></div>
-            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
+            <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
               <div class="devbar"><span class="seg done" style="width:72.7%"></span><span class="seg later" style="width:27.3%"></span></div>
               <div class="devtext"><b>More planned</b> · 8 done · 0 next · 3 later</div>
             </div>
@@ -499,7 +499,7 @@
           </nav>
         </div>
       </article>
-      <article class="card" data-group="systems" data-repo="NASA_Countdown-Kerbalized" data-ckan="none">
+      <article class="card" data-group="systems" data-repo="NASA_Countdown-Kerbalized" data-ckan="none" data-ckan-ids="">
         <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/230051-*"><img src="covers/nasa-countdown.jpg" alt="Kerbalized NASA Countdown banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
         <div class="body">
           <h3><a href="https://forum.kerbalspaceprogram.com/topic/230051-*">Kerbalized NASA Countdown</a></h3>
@@ -508,9 +508,9 @@
           <div class="meta"><span data-date>Updated 2026-12-21</span> · <span>MIT</span></div>
           <div class="details">
             <div class="tags"><span class="tag t-audio" title="Sound files">Audio</span></div>
-            <div class="dev" title="Changes done (changelog) against changes planned (roadmap)">
-              <div class="devbar"><span class="seg done" style="width:55.6%"></span><span class="seg next" style="width:11.1%"></span><span class="seg later" style="width:33.3%"></span></div>
-              <div class="devtext"><b>Active development</b> · 5 done · 1 next · 3 later</div>
+            <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
+              <div class="devbar"><span class="seg done" style="width:50.0%"></span><span class="seg next" style="width:10.0%"></span><span class="seg later" style="width:40.0%"></span></div>
+              <div class="devtext"><b>Active development</b> · 5 done · 1 next · 4 later</div>
             </div>
             <div class="size">Download <span data-size>96 MB</span></div>
           </div>
@@ -565,7 +565,7 @@
     <footer>
       <p>These mods will always be free. If they brought you some joy and you feel like paying it forward,
          consider donating to <a href="https://www.msf.org/">Médecins Sans Frontières</a>.</p>
-      <p>Versions are read live from GitHub; page built 2026-12-22.</p>
+      <p>Versions are read live from GitHub; page built 2026-12-23.</p>
     </footer>
   </div>
 
@@ -658,6 +658,106 @@
           : n >= 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1e3)) + ' KB').join(' / ');
         size.parentElement.hidden = false;
       }
+    }
+  })();
+
+  // Live development state (standard §4.3), same rules as count_items/dev_state in build.py:
+  // CHANGELOG.md (done: `## v...` and [Unreleased], not `### Fixed`) against ROADMAP.md
+  // (`## Next`, `## Later`), from `dev` else the default branch. raw.githubusercontent.com
+  // has no API rate limit; cached for 1 hour; the built values stay on any failure.
+  function countItems(text, sections) {
+    const counts = {};
+    let bucket = null, fixed = false;
+    for (const line of text.split(/\r\n|\r|\n/)) {
+      if (line.startsWith('## ')) { bucket = sections(line.slice(3).trim()); fixed = false; }
+      else if (line.startsWith('### ')) fixed = line.slice(4).trim().toLowerCase() === 'fixed';
+      else if (bucket && !fixed && (line.startsWith('- ') || line.startsWith('* '))) {
+        if (line.slice(2).trim().replace(/\.+$/, '').toLowerCase() !== 'nothing planned')
+          counts[bucket] = (counts[bucket] || 0) + 1;
+      }
+    }
+    return counts;
+  }
+  async function repoFile(repo, name) {
+    // null when the file is on neither branch; throws on any other failure
+    for (const ref of ['dev', 'HEAD']) {
+      const r = await fetch(`https://raw.githubusercontent.com/Rjoande/${repo}/${ref}/${name}`);
+      if (r.ok) return r.text();
+      if (r.status !== 404) throw new Error(`${repo} ${name}: ${r.status}`);
+    }
+    return null;
+  }
+  async function devState(repo) {
+    const roadmap = await repoFile(repo, 'ROADMAP.md');
+    if (roadmap === null) return null;
+    const plan = countItems(roadmap, t => ['next', 'later'].includes(t.toLowerCase()) ? t.toLowerCase() : null);
+    const log = (await repoFile(repo, 'CHANGELOG.md')) || '';
+    const done = countItems(log, t => t.startsWith('v') || /unreleased/i.test(t) ? 'done' : null);
+    return { done: done.done || 0, next: plan.next || 0, later: plan.later || 0 };
+  }
+  function renderDev(el, s) {
+    // same markup as details() in build.py
+    if (!s) { el.hidden = true; return; }
+    const total = s.done + s.next + s.later || 1;
+    const outlook = s.next ? 'Active development' : s.later ? 'More planned' : 'Feature-complete';
+    const segs = ['done', 'next', 'later'].filter(k => s[k])
+      .map(k => `<span class="seg ${k}" style="width:${(100 * s[k] / total).toFixed(1)}%"></span>`).join('');
+    el.innerHTML = `<div class="devbar">${segs}</div>` +
+      `<div class="devtext"><b>${outlook}</b> · ${s.done} done · ${s.next} next · ${s.later} later</div>`;
+    el.hidden = false;
+  }
+
+  // Live CKAN listing: only "CKAN soon" mods are checked (a listed mod stays listed), through
+  // the GitHub API (60 requests an hour per visitor, shared with releases); cached for 6 hours.
+  async function ckanListed(ids) {
+    for (const id of ids) {
+      const r = await fetch(`https://api.github.com/repos/KSP-CKAN/CKAN-meta/contents/${encodeURIComponent(id)}`);
+      if (r.status === 404) return false;
+      if (!r.ok) throw new Error(`${id}: ${r.status}`);
+    }
+    return true;
+  }
+
+  async function cached(key, ttl, items, fetchOne) {
+    // { item: value } from localStorage if fresh, else fetched; failures are left out
+    let cache = {};
+    try { cache = JSON.parse(localStorage.getItem(key)) || {}; } catch (e) {}
+    if (cache.t && Date.now() - cache.t < ttl) return cache.d;
+    const data = {};
+    await Promise.all(items.map(async it => {
+      try { data[it] = await fetchOne(it); } catch (e) {}
+    }));
+    if (Object.keys(data).length) {
+      try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), d: data })); } catch (e) {}
+    }
+    return data;
+  }
+
+  (async () => {
+    const cards = [...document.querySelectorAll('.card[data-repo]')];
+    const dev = await cached('rj-dev-1', 3600 * 1000, cards.map(c => c.dataset.repo), devState);
+    for (const card of cards) {
+      const el = card.querySelector('[data-dev]');
+      if (el && card.dataset.repo in dev) renderDev(el, dev[card.dataset.repo]);
+    }
+  })();
+
+  (async () => {
+    const pending = [...document.querySelectorAll('.card[data-ckan="pending"]')];
+    if (!pending.length) return;
+    const listed = await cached('rj-ckan-1', 6 * 3600 * 1000, pending.map(c => c.dataset.repo),
+      repo => ckanListed(pending.find(c => c.dataset.repo === repo).dataset.ckanIds.split(' ')));
+    let changed = false;
+    for (const card of pending) {
+      if (listed[card.dataset.repo] !== true) continue;
+      card.dataset.ckan = 'yes';
+      const badge = card.querySelector('[data-ckan-badge]');
+      if (badge) Object.assign(badge, { className: 'badge ckan', title: 'Installable with CKAN', textContent: 'CKAN' });
+      changed = true;
+    }
+    if (changed) {
+      document.getElementById('ckan-count').textContent = document.querySelectorAll('.card[data-ckan="yes"]').length;
+      apply();
     }
   })();
 </script>
