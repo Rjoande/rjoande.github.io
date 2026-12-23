@@ -222,6 +222,29 @@ copia il blocco come testo formattato.
 I vecchi banner imgur (`banner_fallback` in `mods.json`) restano solo come
 riserva della pagina.
 
+## Testate dei thread e dei README
+
+`docs/headers/<id>.jpg`, 1200x300, servite da
+`https://rjoande.github.io/headers/<id>.jpg` (approvate dall'utente il
+2026-12-23): aprono il primo post dei thread e il `README.md` delle mod. Titolo
+a sinistra su fondo scuro, sorgente della copertina che sfuma a destra. Tagli in
+`headers.json`, testi gli stessi dei banner (`banners.json`). Come per i banner,
+**id e percorsi non si cambiano più**. Rifarle dopo aver cambiato la sorgente di
+una copertina:
+
+```
+python E:\Giochi\KSP\Mods\_mods-hub\make_headers.py
+python E:\Giochi\KSP\Mods\_mods-hub\make_headers.py krab elk
+```
+
+Situational Awareness fa eccezione (scelta dell'utente del 2026-12-23): sorgente
+propria (razzo sopra le nuvole, `sources/sa-above-clouds.png`) e pannello della
+mod in vista, perché il pannello è la mod. Lo stesso giorno, su richiesta
+dell'utente, copertina e banner di SA sono passati alla stessa sorgente (prima:
+il C-130 all'alba), con il pannello in alto a destra come nella testata. Alternative scartate in
+`prove/headers-sa.json`.
+Criteri: `000_MASTER\notes\immagini-forum.md`.
+
 ## Pubblicazione (utente)
 
 Ogni aggiornamento: MASTER rigenera `docs/` con gli script, poi l'utente

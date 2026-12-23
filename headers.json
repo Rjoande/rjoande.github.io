@@ -1,0 +1,21 @@
+{
+  "_note": "Forum/README headers (1200x300) made by make_headers.py from the cover sources in covers.json; texts from banners.json. Served at https://rjoande.github.io/headers/<id>.jpg: ids and paths must stay stable. Optional per id: crop = [x0, y0, x1, y1] in source pixels; cx, cy = centre of the crop, 0..1; x0 = left edge of the picture; fade = width of its fade-in; source = another file in sources/ (origin = where it came from); overlays = mod windows on top, box = [x, y, width] in header pixels.",
+  "headers": {
+    "kso":                    {},
+    "timeforscience":         {"cy": 0.55},
+    "kspedia-jnsq":           {"cy": 0.0},
+    "jnsq-stocknames":        {},
+    "station-decommission":   {"cy": 0.45},
+    "tantares-iva":           {"crop": [0, 0, 3760, 2160]},
+    "airplane-plus-iva":      {},
+    "mfd-extension":          {"cy": 0.6, "crop": [0, 0, 3500, 2160]},
+    "situational-awareness":  {"source": "sa-above-clouds.png", "origin": "000_Testbed/archivio/SituationalAwareness-20261211-01/risposta/screenshot/SituationalAwareness-20261211-01-S3-out-of-range.png", "crop": [1180, 560, 3560, 1675], "x0": 560, "fade": 220, "overlays": [{"source": "sa-above-clouds.png", "crop": [508, 556, 1152, 1134], "box": [870, 24, 300]}]},
+    "krab":                   {},
+    "krill":                  {"cy": 0.3},
+    "elk":                    {"cy": 0.3},
+    "approach-autopilot":     {},
+    "realbattery":            {},
+    "fps-throttle":           {"crop": [500, 0, 1920, 1080], "cy": 0.35},
+    "nasa-countdown":         {"cy": 0.35}
+  }
+}
