@@ -15,7 +15,7 @@
       "name": "Kerbal Science Overhaul", "sig": "Kerbal Science Overhaul",
       "thread": 230013, "repo": "KerbalScienceOverhaul", "ckan": ["KerbalScienceOverhaul"],
       "content": ["Config", "Plugin"],
-      "license": "MIT", "banner_fallback": "https://i.imgur.com/eVrzsAF.png",
+      "license": "MIT (code), CC BY-NC-SA 4.0 (texts)", "banner_fallback": "https://i.imgur.com/eVrzsAF.png",
       "blurb": "Refactored and localized science content for Kerbal Space Program."
     },
     {
@@ -51,14 +51,14 @@
       "id": "tantares-iva", "group": "cockpit",
       "name": "Tantares IVA Expansion", "sig": "Tantares IVAs",
       "thread": 228073, "repo": "TantaresIVAExpansion", "ckan": ["TantaresIVAExpansion"],
-      "license": "MIT", "banner_fallback": "https://i.imgur.com/x3yMkL4.png",
+      "license": "CC BY-NC-SA 4.0", "banner_fallback": "https://i.imgur.com/x3yMkL4.png",
       "blurb": "Realistic MAS IVAs for the Tantares Soyuz, Soyuz LOK, Progress and Mir/ISS modules."
     },
     {
       "id": "airplane-plus-iva", "group": "cockpit",
       "name": "Airplane Plus IVA Repacked", "sig": "Airplane Plus IVA Repacked",
       "thread": 232330, "repo": "Airplane-Plus-IVA-Pack", "ckan": ["Airplane-Plus-Iva-Pack"],
-      "license": null, "banner_fallback": "https://i.imgur.com/eEdc0by.png",
+      "license": "CC BY-NC-SA 4.0", "banner_fallback": "https://i.imgur.com/eEdc0by.png",
       "blurb": "Functional IVAs for all 19 Airplane Plus cockpits, built with ASET props and MAS."
     },
     {
@@ -122,7 +122,7 @@
       "name": "Kerbalized NASA Countdown", "sig": "NASA CountDown Kerbalized",
       "thread": 230051, "repo": "NASA_Countdown-Kerbalized", "ckan": [],
       "content": ["Audio"],
-      "license": "MIT", "banner_fallback": "https://i.imgur.com/opaeeKv.png",
+      "license": "CC BY-NC-SA 4.0", "banner_fallback": "https://i.imgur.com/opaeeKv.png",
       "blurb": "Kerbalized launch countdown audio packs for NASA CountDown, based on real mission recordings."
     }
   ],
