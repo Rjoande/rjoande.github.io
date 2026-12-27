@@ -84,7 +84,7 @@
     },
     {
       "id": "krill", "group": "controls",
-      "name": "KRILL", "sig": "KRILL Action Groups",
+      "name": "KRILL Action Groups", "sig": "KRILL Action Groups",
       "thread": 231507, "repo": "KRILL", "ckan": ["KRILL"],
       "license": "MIT", "banner_fallback": "https://i.imgur.com/TRFzAVB.png",
       "blurb": "Rebindable inputs and action groups past the stock limit of ten, transparently."

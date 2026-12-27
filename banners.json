@@ -11,7 +11,7 @@
     "mfd-extension":          ["MFD Extension", null],
     "situational-awareness":  ["Situational Awareness", null],
     "krab":                   ["KRAB-9000", "Controller"],
-    "krill":                  ["KRILL", "More Action Groups"],
+    "krill":                  ["KRILL", "Action Groups"],
     "elk":                    ["ELK", "Extended Logic Keys"],
     "approach-autopilot":     ["Approach Autopilot", null],
     "realbattery":            ["RealBattery", "Recharged"],
