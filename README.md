@@ -86,7 +86,7 @@ una release, e le mod tolte da CKAN.
   - `thread`, `repo`, `ckan` (lista di identifier: `[]` se non va su CKAN);
     `thread: null` per una mod senza thread proprio (StockNames): il link
     principale e la firma puntano al repo, niente link "Forum thread";
-  - `license`: `null` dove non è chiara (APIP, NASA Countdown);
+  - `license`: quella dell'ultima release pubblicata (standard §4.6); `null` se non è chiara;
   - `banner_fallback`: URL imgur del banner usato nei primi post (rilevato
     sul forum il 2026-12-20), usato finché manca la copertina; `null` per
     Station Decommission, che non ha un banner;
