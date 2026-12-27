@@ -182,7 +182,7 @@ def main_link(mod, data):
     return f"https://github.com/{data['owner']}/{mod['repo']}"
 
 
-def details(mod, info):
+def details(mod, info, owner):
     """Optional block shown by the Details switch: content tags and download size."""
     tags = mod.get("content") or (info or {}).get("content") or []
     for t in tags:
@@ -200,6 +200,11 @@ def details(mod, info):
                    "More planned" if state["later"] else "Feature-complete")
         segs = "".join(f'<span class="seg {k}" style="width:{100 * state[k] / total:.1f}%"></span>'
                        for k in ("done", "next", "later") if state[k])
+        # a link to the roadmap, which the page script opens in a window (nothing to open
+        # when the mod is feature-complete)
+        if state["next"] or state["later"]:
+            href = f"https://github.com/{owner}/{mod['repo']}/blob/HEAD/ROADMAP.md"
+            outlook = f'<a data-roadmap href="{esc(href)}" title="Show the roadmap">{outlook}</a>'
         inner = f"""
               <div class="devbar">{segs}</div>
               <div class="devtext"><b>{outlook}</b> · {state['done']} done · {state['next']} next · {state['later']} later</div>
@@ -254,7 +259,7 @@ def card(mod, data, info, ckan):
           <h3><a href="{esc(thread)}">{esc(mod['name'])}</a></h3>
           <div class="badges">{''.join(badges)}</div>
           <p>{esc(mod['blurb'])}</p>
-          <div class="meta">{' · '.join(meta)}</div>{details(mod, info)}
+          <div class="meta">{' · '.join(meta)}</div>{details(mod, info, data['owner'])}
           <nav class="links">
             {f'<a href="{esc(thread)}">Forum thread</a>' if mod.get("thread") else ''}
             <a href="{esc(repo)}">GitHub</a>

@@ -48,7 +48,8 @@ resta **CKAN** fino alla build successiva (scelta del
 Nella pagina, oltre ai filtri per famiglia, l'interruttore **On CKAN only**
 mostra solo le mod con badge CKAN (si combina con la famiglia; il numero è
 quello della build).
-A destra, l'interruttore **Details** (ricordato tra le visite) mostra in ogni
+A destra, l'interruttore **Details** (acceso di base dal 2026-12-27, scelta
+dell'utente; ricordato tra le visite) mostra in ogni
 scheda le etichette di contenuto e la dimensione del download. Le etichette
 hanno un ordine fisso d'importanza (Plugin, Config, Models, Textures, Scripts,
 Audio, KSPedia): la build le ricava da cosa c'è in `GameData/` del repo al tag
@@ -72,6 +73,14 @@ senza dire la soglia; cache di 1 ora) e rifà il conteggio con le stesse
 regole. Le regole sono scritte due volte, `count_items`/`dev_state` in
 `build.py` e `countItems`/`devState` in `template.html`: si cambiano insieme.
 Il blocco c'è sempre nella pagina, nascosto se alla build mancava la roadmap.
+Le etichette *Active development* e *More planned* aprono la **roadmap in una
+finestra** della pagina (decisione dell'utente del 2026-12-27), con il testo già
+letto per i conteggi: nessuna richiesta in più. L'etichetta è un link vero a
+`ROADMAP.md` su GitHub (branch principale), usato senza JavaScript o con
+Ctrl+clic; *Feature-complete* non è un link. La finestra capisce solo il formato
+dello standard §4.3 (`##`, `###`, elenchi a un livello, `codice`): link e
+grassetti in Markdown vi comparirebbero come testo grezzo. Nessun link "Roadmap" nella riga in fondo
+alla scheda: è già piena.
 Restano legati alla build solo le etichette di contenuto, che cambiano con
 una release, e le mod tolte da CKAN.
 

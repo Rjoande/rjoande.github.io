@@ -109,6 +109,28 @@
   .seg.later { background: transparent; }
   .devtext { color: var(--muted); }
   .devtext b { color: var(--text); font-weight: 600; }
+  .devtext a { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
+  .devtext a:hover { color: var(--accent); }
+  /* Roadmap window, opened from the development label */
+  dialog.roadmap { width: min(600px, calc(100vw - 32px)); max-height: min(80vh, 720px); padding: 0;
+                   border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+                   color: var(--text); overflow: hidden; }
+  dialog.roadmap[open] { display: flex; flex-direction: column; }
+  dialog.roadmap::backdrop { background: rgba(6, 10, 20, 0.65); }
+  .rm-head { display: flex; align-items: flex-start; gap: 12px; padding: 16px 20px 12px;
+             border-bottom: 1px solid var(--line); }
+  .rm-head h2 { margin: 0; font-size: 20px; flex: 1; }
+  .rm-close { border: 0; background: none; color: var(--muted); font: inherit; font-size: 22px;
+              line-height: 1; padding: 4px 8px; cursor: pointer; border-radius: 6px; }
+  .rm-close:hover { color: var(--text); }
+  .rm-close:focus-visible { outline: 2px solid var(--accent2); }
+  .rm-body { padding: 4px 20px 16px; overflow-y: auto; font-size: 15px; }
+  .rm-body h3 { margin: 16px 0 4px; font-size: 16px; color: var(--accent); }
+  .rm-body h4 { margin: 10px 0 2px; font-size: 13px; color: var(--muted); }
+  .rm-body ul { margin: 4px 0; padding-left: 20px; }
+  .rm-body li { margin: 4px 0; }
+  .rm-body p { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+  .rm-foot { display: flex; gap: 16px; padding: 12px 20px; font-size: 14px; border-top: 1px solid var(--line); }
   /* Previews (On the drawing board): smaller, plainer cards without cover or links row */
   .previews { margin: 28px 0 40px; }
   .previews h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em;
@@ -130,7 +152,7 @@
   @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
 </style>
 </head>
-<body>
+<body class="show-details">
   <header class="hero">
     <div class="wrap">
       <h1>Rjoande&#x27;s KSP mods</h1>
@@ -147,7 +169,7 @@
         <button class="chip" data-filter="systems">Systems &amp; tools <span>3</span></button>
         <button class="chip toggle" id="ckan-only" aria-pressed="false"
                 title="Show only mods installable with CKAN">On CKAN only <span id="ckan-count">11</span></button>
-        <button class="chip toggle details-toggle" id="details-toggle" aria-pressed="false"
+        <button class="chip toggle details-toggle" id="details-toggle" aria-pressed="true"
                 title="Show what each mod contains and its download size">Details</button>
     </div>
 
@@ -165,7 +187,7 @@
             <div class="tags"><span class="tag t-config" title="ModuleManager patches and config files">Config</span><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span></div>
             <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
               <div class="devbar"><span class="seg done" style="width:84.6%"></span><span class="seg later" style="width:15.4%"></span></div>
-              <div class="devtext"><b>More planned</b> · 33 done · 0 next · 6 later</div>
+              <div class="devtext"><b><a data-roadmap href="https://github.com/Rjoande/KerbalScienceOverhaul/blob/HEAD/ROADMAP.md" title="Show the roadmap">More planned</a></b> · 33 done · 0 next · 6 later</div>
             </div>
             <div class="size">Download <span data-size>4.6 MB</span></div>
           </div>
@@ -187,7 +209,7 @@
             <div class="tags"><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span><span class="tag t-config" title="ModuleManager patches and config files">Config</span></div>
             <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
               <div class="devbar"><span class="seg done" style="width:86.0%"></span><span class="seg next" style="width:2.3%"></span><span class="seg later" style="width:11.6%"></span></div>
-              <div class="devtext"><b>Active development</b> · 37 done · 1 next · 5 later</div>
+              <div class="devtext"><b><a data-roadmap href="https://github.com/Rjoande/TimeForScience/blob/HEAD/ROADMAP.md" title="Show the roadmap">Active development</a></b> · 37 done · 1 next · 5 later</div>
             </div>
             <div class="size">Download <span data-size>85 KB</span></div>
           </div>
@@ -209,7 +231,7 @@
             <div class="tags"><span class="tag t-kspedia" title="KSPedia pages (asset bundles)">KSPedia</span></div>
             <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
               <div class="devbar"><span class="seg done" style="width:66.7%"></span><span class="seg next" style="width:33.3%"></span></div>
-              <div class="devtext"><b>Active development</b> · 8 done · 4 next · 0 later</div>
+              <div class="devtext"><b><a data-roadmap href="https://github.com/Rjoande/KSPedia-for-JNSQ/blob/HEAD/ROADMAP.md" title="Show the roadmap">Active development</a></b> · 8 done · 4 next · 0 later</div>
             </div>
             <div class="size">Download <span data-size>21 MB / 15 MB</span></div>
           </div>
@@ -231,7 +253,7 @@
             <div class="tags"><span class="tag t-config" title="ModuleManager patches and config files">Config</span></div>
             <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
               <div class="devbar"><span class="seg done" style="width:91.7%"></span><span class="seg later" style="width:8.3%"></span></div>
-              <div class="devtext"><b>More planned</b> · 11 done · 0 next · 1 later</div>
+              <div class="devtext"><b><a data-roadmap href="https://github.com/Rjoande/JNSQ-Reborn-StockNames/blob/HEAD/ROADMAP.md" title="Show the roadmap">More planned</a></b> · 11 done · 0 next · 1 later</div>
             </div>
             <div class="size">Download <span data-size>18 KB</span></div>
           </div>
@@ -253,7 +275,7 @@
             <div class="tags"><span class="tag t-config" title="ModuleManager patches and config files">Config</span></div>
             <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
               <div class="devbar"><span class="seg done" style="width:60.0%"></span><span class="seg later" style="width:40.0%"></span></div>
-              <div class="devtext"><b>More planned</b> · 3 done · 0 next · 2 later</div>
+              <div class="devtext"><b><a data-roadmap href="https://github.com/Rjoande/ContractPack-StationDecommission/blob/HEAD/ROADMAP.md" title="Show the roadmap">More planned</a></b> · 3 done · 0 next · 2 later</div>
             </div>
             <div class="size">Download <span data-size>8 KB</span></div>
           </div>
@@ -279,8 +301,8 @@
           <div class="details">
             <div class="tags"><span class="tag t-config" title="ModuleManager patches and config files">Config</span><span class="tag t-models" title="Part, prop or IVA models">Models</span><span class="tag t-textures" title="Texture files">Textures</span><span class="tag t-scripts" title="Lua or kOS scripts">Scripts</span></div>
             <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
-              <div class="devbar"><span class="seg done" style="width:96.7%"></span><span class="seg later" style="width:3.3%"></span></div>
-              <div class="devtext"><b>More planned</b> · 29 done · 0 next · 1 later</div>
+              <div class="devbar"><span class="seg done" style="width:93.5%"></span><span class="seg later" style="width:6.5%"></span></div>
+              <div class="devtext"><b><a data-roadmap href="https://github.com/Rjoande/TantaresIVAExpansion/blob/HEAD/ROADMAP.md" title="Show the roadmap">More planned</a></b> · 29 done · 0 next · 2 later</div>
             </div>
             <div class="size">Download <span data-size>259 KB</span></div>
           </div>
@@ -302,7 +324,7 @@
             <div class="tags"><span class="tag t-config" title="ModuleManager patches and config files">Config</span><span class="tag t-models" title="Part, prop or IVA models">Models</span><span class="tag t-textures" title="Texture files">Textures</span></div>
             <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
               <div class="devbar"><span class="seg done" style="width:61.5%"></span><span class="seg next" style="width:7.7%"></span><span class="seg later" style="width:30.8%"></span></div>
-              <div class="devtext"><b>Active development</b> · 8 done · 1 next · 4 later</div>
+              <div class="devtext"><b><a data-roadmap href="https://github.com/Rjoande/Airplane-Plus-IVA-Pack/blob/HEAD/ROADMAP.md" title="Show the roadmap">Active development</a></b> · 8 done · 1 next · 4 later</div>
             </div>
             <div class="size">Download <span data-size>1.9 MB</span></div>
           </div>
@@ -324,7 +346,7 @@
             <div class="tags"><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span><span class="tag t-config" title="ModuleManager patches and config files">Config</span><span class="tag t-scripts" title="Lua or kOS scripts">Scripts</span></div>
             <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
               <div class="devbar"><span class="seg done" style="width:94.3%"></span><span class="seg later" style="width:5.7%"></span></div>
-              <div class="devtext"><b>More planned</b> · 33 done · 0 next · 2 later</div>
+              <div class="devtext"><b><a data-roadmap href="https://github.com/Rjoande/MFD-Extension/blob/HEAD/ROADMAP.md" title="Show the roadmap">More planned</a></b> · 33 done · 0 next · 2 later</div>
             </div>
             <div class="size">Download <span data-size>119 KB</span></div>
           </div>
@@ -346,7 +368,7 @@
             <div class="tags"><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span><span class="tag t-config" title="ModuleManager patches and config files">Config</span><span class="tag t-textures" title="Texture files">Textures</span></div>
             <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
               <div class="devbar"><span class="seg done" style="width:73.9%"></span><span class="seg next" style="width:2.2%"></span><span class="seg later" style="width:23.9%"></span></div>
-              <div class="devtext"><b>Active development</b> · 34 done · 1 next · 11 later</div>
+              <div class="devtext"><b><a data-roadmap href="https://github.com/Rjoande/SituationalAwareness/blob/HEAD/ROADMAP.md" title="Show the roadmap">Active development</a></b> · 34 done · 1 next · 11 later</div>
             </div>
             <div class="size">Download <span data-size>142 KB</span></div>
           </div>
@@ -373,7 +395,7 @@
             <div class="tags"><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span><span class="tag t-config" title="ModuleManager patches and config files">Config</span><span class="tag t-models" title="Part, prop or IVA models">Models</span><span class="tag t-textures" title="Texture files">Textures</span></div>
             <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
               <div class="devbar"><span class="seg done" style="width:89.6%"></span><span class="seg next" style="width:2.1%"></span><span class="seg later" style="width:8.3%"></span></div>
-              <div class="devtext"><b>Active development</b> · 43 done · 1 next · 4 later</div>
+              <div class="devtext"><b><a data-roadmap href="https://github.com/Rjoande/KRAB/blob/HEAD/ROADMAP.md" title="Show the roadmap">Active development</a></b> · 43 done · 1 next · 4 later</div>
             </div>
             <div class="size">Download <span data-size>321 KB</span></div>
           </div>
@@ -394,8 +416,8 @@
           <div class="details">
             <div class="tags"><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span><span class="tag t-config" title="ModuleManager patches and config files">Config</span></div>
             <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
-              <div class="devbar"><span class="seg done" style="width:89.4%"></span><span class="seg next" style="width:2.1%"></span><span class="seg later" style="width:8.5%"></span></div>
-              <div class="devtext"><b>Active development</b> · 42 done · 1 next · 4 later</div>
+              <div class="devbar"><span class="seg done" style="width:89.6%"></span><span class="seg next" style="width:2.1%"></span><span class="seg later" style="width:8.3%"></span></div>
+              <div class="devtext"><b><a data-roadmap href="https://github.com/Rjoande/KRILL/blob/HEAD/ROADMAP.md" title="Show the roadmap">Active development</a></b> · 43 done · 1 next · 4 later</div>
             </div>
             <div class="size">Download <span data-size>79 KB</span></div>
           </div>
@@ -417,7 +439,7 @@
             <div class="tags"><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span><span class="tag t-config" title="ModuleManager patches and config files">Config</span></div>
             <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
               <div class="devbar"><span class="seg done" style="width:82.9%"></span><span class="seg next" style="width:5.7%"></span><span class="seg later" style="width:11.4%"></span></div>
-              <div class="devtext"><b>Active development</b> · 29 done · 2 next · 4 later</div>
+              <div class="devtext"><b><a data-roadmap href="https://github.com/Rjoande/ELK/blob/HEAD/ROADMAP.md" title="Show the roadmap">Active development</a></b> · 29 done · 2 next · 4 later</div>
             </div>
             <div class="size">Download <span data-size>93 KB</span></div>
           </div>
@@ -439,7 +461,7 @@
             <div class="tags"><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span></div>
             <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
               <div class="devbar"><span class="seg done" style="width:93.9%"></span><span class="seg next" style="width:3.0%"></span><span class="seg later" style="width:3.0%"></span></div>
-              <div class="devtext"><b>Active development</b> · 31 done · 1 next · 1 later</div>
+              <div class="devtext"><b><a data-roadmap href="https://github.com/Rjoande/ApproachAutopilot/blob/HEAD/ROADMAP.md" title="Show the roadmap">Active development</a></b> · 31 done · 1 next · 1 later</div>
             </div>
             <div class="size">Download <span data-size>79 KB</span></div>
           </div>
@@ -466,7 +488,7 @@
             <div class="tags"><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span><span class="tag t-config" title="ModuleManager patches and config files">Config</span><span class="tag t-models" title="Part, prop or IVA models">Models</span><span class="tag t-textures" title="Texture files">Textures</span><span class="tag t-scripts" title="Lua or kOS scripts">Scripts</span></div>
             <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
               <div class="devbar"><span class="seg done" style="width:98.2%"></span><span class="seg later" style="width:1.8%"></span></div>
-              <div class="devtext"><b>More planned</b> · 163 done · 0 next · 3 later</div>
+              <div class="devtext"><b><a data-roadmap href="https://github.com/Rjoande/RealBattery/blob/HEAD/ROADMAP.md" title="Show the roadmap">More planned</a></b> · 163 done · 0 next · 3 later</div>
             </div>
             <div class="size">Download <span data-size>6.8 MB</span></div>
           </div>
@@ -488,7 +510,7 @@
             <div class="tags"><span class="tag t-plugin" title="Compiled plugin (DLL)">Plugin</span><span class="tag t-config" title="ModuleManager patches and config files">Config</span></div>
             <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
               <div class="devbar"><span class="seg done" style="width:72.7%"></span><span class="seg later" style="width:27.3%"></span></div>
-              <div class="devtext"><b>More planned</b> · 8 done · 0 next · 3 later</div>
+              <div class="devtext"><b><a data-roadmap href="https://github.com/Rjoande/FPS-Throttle/blob/HEAD/ROADMAP.md" title="Show the roadmap">More planned</a></b> · 8 done · 0 next · 3 later</div>
             </div>
             <div class="size">Download <span data-size>35 KB</span></div>
           </div>
@@ -510,7 +532,7 @@
             <div class="tags"><span class="tag t-audio" title="Sound files">Audio</span></div>
             <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
               <div class="devbar"><span class="seg done" style="width:54.5%"></span><span class="seg next" style="width:9.1%"></span><span class="seg later" style="width:36.4%"></span></div>
-              <div class="devtext"><b>Active development</b> · 6 done · 1 next · 4 later</div>
+              <div class="devtext"><b><a data-roadmap href="https://github.com/Rjoande/NASA_Countdown-Kerbalized/blob/HEAD/ROADMAP.md" title="Show the roadmap">Active development</a></b> · 6 done · 1 next · 4 later</div>
             </div>
             <div class="size">Download <span data-size>96 MB</span></div>
           </div>
@@ -569,6 +591,18 @@
     </footer>
   </div>
 
+  <dialog class="roadmap" id="roadmap" aria-labelledby="rm-title">
+    <div class="rm-head">
+      <h2 id="rm-title"></h2>
+      <button class="rm-close" id="rm-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="rm-body" id="rm-body"></div>
+    <div class="rm-foot">
+      <a id="rm-github">View on GitHub</a>
+      <a id="rm-changelog">Changelog</a>
+    </div>
+  </dialog>
+
 <script>
   // Filters: one category (or all) and, optionally, CKAN only
   const chips = document.querySelectorAll('.chip[data-filter]');
@@ -602,14 +636,14 @@
     apply();
   });
 
-  // Details switch: remembered between visits
+  // Details switch: on by default, the visitor's choice is remembered between visits
   const detailsToggle = document.getElementById('details-toggle');
   function setDetails(on) {
     detailsToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
     document.body.classList.toggle('show-details', on);
     try { localStorage.setItem('rj-details', on ? '1' : '0'); } catch (e) {}
   }
-  try { if (localStorage.getItem('rj-details') === '1') setDetails(true); } catch (e) {}
+  try { if (localStorage.getItem('rj-details') === '0') setDetails(false); } catch (e) {}
   detailsToggle.addEventListener('click', () =>
     setDetails(detailsToggle.getAttribute('aria-pressed') !== 'true'));
 
@@ -693,17 +727,20 @@
     const plan = countItems(roadmap, t => ['next', 'later'].includes(t.toLowerCase()) ? t.toLowerCase() : null);
     const log = (await repoFile(repo, 'CHANGELOG.md')) || '';
     const done = countItems(log, t => t.startsWith('v') || /unreleased/i.test(t) ? 'done' : null);
-    return { done: done.done || 0, next: plan.next || 0, later: plan.later || 0 };
+    return { done: done.done || 0, next: plan.next || 0, later: plan.later || 0, roadmap };
   }
-  function renderDev(el, s) {
+  function renderDev(el, s, repo) {
     // same markup as details() in build.py
     if (!s) { el.hidden = true; return; }
     const total = s.done + s.next + s.later || 1;
     const outlook = s.next ? 'Active development' : s.later ? 'More planned' : 'Feature-complete';
     const segs = ['done', 'next', 'later'].filter(k => s[k])
       .map(k => `<span class="seg ${k}" style="width:${(100 * s[k] / total).toFixed(1)}%"></span>`).join('');
+    const label = s.next || s.later
+      ? `<a data-roadmap href="https://github.com/Rjoande/${repo}/blob/HEAD/ROADMAP.md" title="Show the roadmap">${outlook}</a>`
+      : outlook;
     el.innerHTML = `<div class="devbar">${segs}</div>` +
-      `<div class="devtext"><b>${outlook}</b> · ${s.done} done · ${s.next} next · ${s.later} later</div>`;
+      `<div class="devtext"><b>${label}</b> · ${s.done} done · ${s.next} next · ${s.later} later</div>`;
     el.hidden = false;
   }
 
@@ -733,14 +770,68 @@
     return data;
   }
 
+  const devStates = cached('rj-dev-2', 3600 * 1000,
+    [...document.querySelectorAll('.card[data-repo]')].map(c => c.dataset.repo), devState);
   (async () => {
     const cards = [...document.querySelectorAll('.card[data-repo]')];
-    const dev = await cached('rj-dev-1', 3600 * 1000, cards.map(c => c.dataset.repo), devState);
+    const dev = await devStates;
     for (const card of cards) {
       const el = card.querySelector('[data-dev]');
-      if (el && card.dataset.repo in dev) renderDev(el, dev[card.dataset.repo]);
+      if (el && card.dataset.repo in dev) renderDev(el, dev[card.dataset.repo], card.dataset.repo);
     }
   })();
+
+  // Roadmap window: the text already read for the counts, shown without leaving the page.
+  // The label is a real link to GitHub: modified clicks and no JavaScript go there.
+  const roadmapBox = document.getElementById('roadmap');
+  function roadmapNodes(text) {
+    // the format of standard §4.3: `## Next` / `## Later`, `### ` groups, `- ` items, `code`;
+    // text goes in as text nodes, never as HTML
+    const out = [];
+    const add = (tag, s, parent) => {
+      const el = document.createElement(tag);
+      s.split(/`([^`]+)`/).forEach((part, i) => {
+        if (i % 2) el.append(Object.assign(document.createElement('code'), { textContent: part }));
+        else if (part) el.append(part);
+      });
+      parent ? parent.append(el) : out.push(el);
+      return el;
+    };
+    let list = null, item = null, inSection = false;
+    for (const line of text.split(/\r\n|\r|\n/)) {
+      if (line.startsWith('# ')) continue;
+      if (line.startsWith('## ')) { add('h3', line.slice(3).trim()); list = item = null; inSection = true; }
+      else if (line.startsWith('### ')) { add('h4', line.slice(4).trim()); list = item = null; }
+      else if (/^[-*] /.test(line)) {
+        if (!list) { list = document.createElement('ul'); out.push(list); }
+        item = add('li', line.slice(2).trim(), list);
+      } else if (!line.trim()) item = null;
+      else if (item) item.append(' ' + line.trim());
+      else if (!inSection) add('p', line.trim());
+    }
+    return out;
+  }
+  document.addEventListener('click', async e => {
+    const link = e.target.closest('a[data-roadmap]');
+    if (!link || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const card = link.closest('.card'), repo = card.dataset.repo;
+    const body = document.getElementById('rm-body');
+    const note = s => body.replaceChildren(Object.assign(document.createElement('p'), { textContent: s }));
+    document.getElementById('rm-title').textContent = card.querySelector('h3').textContent + ' roadmap';
+    document.getElementById('rm-github').href = link.href;
+    document.getElementById('rm-changelog').href = link.href.replace('ROADMAP.md', 'CHANGELOG.md');
+    note('Loading…');
+    roadmapBox.dataset.repo = repo;
+    roadmapBox.showModal();
+    const s = (await devStates)[repo];
+    if (roadmapBox.dataset.repo !== repo) return;   // another roadmap was opened meanwhile
+    if (s && s.roadmap) body.replaceChildren(...roadmapNodes(s.roadmap));
+    else note('The roadmap could not be loaded here: it is on GitHub.');
+    body.scrollTop = 0;
+  });
+  document.getElementById('rm-close').addEventListener('click', () => roadmapBox.close());
+  roadmapBox.addEventListener('click', e => { if (e.target === roadmapBox) roadmapBox.close(); });
 
   (async () => {
     const pending = [...document.querySelectorAll('.card[data-ckan="pending"]')];
