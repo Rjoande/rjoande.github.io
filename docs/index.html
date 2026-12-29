@@ -111,7 +111,7 @@
   .devtext b { color: var(--text); font-weight: 600; }
   .devtext a { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
   .devtext a:hover { color: var(--accent); }
-  /* Roadmap window, opened from the development label */
+  /* Roadmap and changelog window, opened from the development label */
   dialog.roadmap { width: min(600px, calc(100vw - 32px)); max-height: min(80vh, 720px); padding: 0;
                    border: 1px solid var(--line); border-radius: 12px; background: var(--card);
                    color: var(--text); overflow: hidden; }
@@ -128,6 +128,7 @@
   .rm-body h3 { margin: 16px 0 4px; font-size: 16px; color: var(--accent); }
   .rm-body h4 { margin: 10px 0 2px; font-size: 13px; color: var(--muted); }
   .rm-body ul { margin: 4px 0; padding-left: 20px; }
+  .rm-body li, .rm-body p { overflow-wrap: anywhere; }
   .rm-body li { margin: 4px 0; }
   .rm-body p { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
   .rm-foot { display: flex; gap: 16px; padding: 12px 20px; font-size: 14px; border-top: 1px solid var(--line); }
@@ -168,7 +169,7 @@
         <button class="chip" data-filter="controls">Controls &amp; flight <span>4</span></button>
         <button class="chip" data-filter="systems">Systems &amp; tools <span>3</span></button>
         <button class="chip toggle" id="ckan-only" aria-pressed="false"
-                title="Show only mods installable with CKAN">On CKAN only <span id="ckan-count">11</span></button>
+                title="Show only mods installable with CKAN">On CKAN only <span id="ckan-count">12</span></button>
         <button class="chip toggle details-toggle" id="details-toggle" aria-pressed="true"
                 title="Show what each mod contains and its download size">Details</button>
     </div>
@@ -202,7 +203,7 @@
         <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/231557-*"><img src="covers/timeforscience.jpg" alt="Time for Science! banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
         <div class="body">
           <h3><a href="https://forum.kerbalspaceprogram.com/topic/231557-*">Time for Science!</a></h3>
-          <div class="badges"><span class="badge ver" data-ver>v0.3.0</span><span class="badge beta" data-beta>beta</span><span class="badge ckan" data-ckan-badge title="Installable with CKAN">CKAN</span></div>
+          <div class="badges"><span class="badge ver" data-ver>v0.3.0</span><span class="badge ckan" data-ckan-badge title="Installable with CKAN">CKAN</span></div>
           <p>Science experiments take real time to complete, proportional to the science they yield.</p>
           <div class="meta"><span data-date>Updated 2026-12-12</span> · <span>MIT</span></div>
           <div class="details">
@@ -264,11 +265,11 @@
           </nav>
         </div>
       </article>
-      <article class="card" data-group="science" data-repo="ContractPack-StationDecommission" data-ckan="pending" data-ckan-ids="ContractConfigurator-StationDecommission">
+      <article class="card" data-group="science" data-repo="ContractPack-StationDecommission" data-ckan="yes" data-ckan-ids="ContractConfigurator-StationDecommission">
         <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/232360-*"><img src="covers/station-decommission.jpg" alt="Contract Pack: Station Decommission banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
         <div class="body">
           <h3><a href="https://forum.kerbalspaceprogram.com/topic/232360-*">Contract Pack: Station Decommission</a></h3>
-          <div class="badges"><span class="badge ver" data-ver>v1.0.0</span><span class="badge soon" data-ckan-badge title="CKAN listing in review">CKAN soon</span></div>
+          <div class="badges"><span class="badge ver" data-ver>v1.0.0</span><span class="badge ckan" data-ckan-badge title="Installable with CKAN">CKAN</span></div>
           <p>Add-on for Bases and Stations: evacuate and deorbit stations that have been in orbit for over a Kerbin year.</p>
           <div class="meta"><span data-date>Updated 2026-12-02</span> · <span>MIT</span></div>
           <div class="details">
@@ -525,21 +526,21 @@
         <a class="visual" href="https://forum.kerbalspaceprogram.com/topic/230051-*"><img src="covers/nasa-countdown.jpg" alt="Kerbalized NASA Countdown banner" width="800" height="400" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nobanner',textContent:this.alt.replace(/ banner$/,'')}))"></a>
         <div class="body">
           <h3><a href="https://forum.kerbalspaceprogram.com/topic/230051-*">Kerbalized NASA Countdown</a></h3>
-          <div class="badges"><span class="badge ver" data-ver>v1.0.3</span></div>
+          <div class="badges"><span class="badge ver" data-ver>v1.0.4</span></div>
           <p>Kerbalized launch countdown audio packs for NASA CountDown, based on real mission recordings.</p>
-          <div class="meta"><span data-date>Updated 2026-12-27</span> · <span>CC BY-NC-SA 4.0</span></div>
+          <div class="meta"><span data-date>Updated 2026-12-28</span> · <span>CC BY-NC-SA 4.0</span></div>
           <div class="details">
             <div class="tags"><span class="tag t-audio" title="Sound files">Audio</span></div>
             <div class="dev" data-dev title="Changes done (changelog) against changes planned (roadmap)">
-              <div class="devbar"><span class="seg done" style="width:54.5%"></span><span class="seg next" style="width:9.1%"></span><span class="seg later" style="width:36.4%"></span></div>
-              <div class="devtext"><b><a data-roadmap href="https://github.com/Rjoande/NASA_Countdown-Kerbalized/blob/HEAD/ROADMAP.md" title="Show the roadmap">Active development</a></b> · 6 done · 1 next · 4 later</div>
+              <div class="devbar"><span class="seg done" style="width:58.3%"></span><span class="seg next" style="width:8.3%"></span><span class="seg later" style="width:33.3%"></span></div>
+              <div class="devtext"><b><a data-roadmap href="https://github.com/Rjoande/NASA_Countdown-Kerbalized/blob/HEAD/ROADMAP.md" title="Show the roadmap">Active development</a></b> · 7 done · 1 next · 4 later</div>
             </div>
-            <div class="size">Download <span data-size>96 MB</span></div>
+            <div class="size">Download <span data-size>93 MB</span></div>
           </div>
           <nav class="links">
             <a href="https://forum.kerbalspaceprogram.com/topic/230051-*">Forum thread</a>
             <a href="https://github.com/Rjoande/NASA_Countdown-Kerbalized">GitHub</a>
-            <a href="https://github.com/Rjoande/NASA_Countdown-Kerbalized/releases/tag/v1.0.3">Download</a>
+            <a href="https://github.com/Rjoande/NASA_Countdown-Kerbalized/releases/tag/v1.0.4">Download</a>
           </nav>
         </div>
       </article>
@@ -587,7 +588,7 @@
     <footer>
       <p>These mods will always be free. If they brought you some joy and you feel like paying it forward,
          consider donating to <a href="https://www.msf.org/">Médecins Sans Frontières</a>.</p>
-      <p>Versions are read live from GitHub; page built 2026-12-27.</p>
+      <p>Versions are read live from GitHub; page built 2026-12-29.</p>
     </footer>
   </div>
 
@@ -599,7 +600,7 @@
     <div class="rm-body" id="rm-body"></div>
     <div class="rm-foot">
       <a id="rm-github">View on GitHub</a>
-      <a id="rm-changelog">Changelog</a>
+      <a id="rm-other"></a>
     </div>
   </dialog>
 
@@ -727,7 +728,7 @@
     const plan = countItems(roadmap, t => ['next', 'later'].includes(t.toLowerCase()) ? t.toLowerCase() : null);
     const log = (await repoFile(repo, 'CHANGELOG.md')) || '';
     const done = countItems(log, t => t.startsWith('v') || /unreleased/i.test(t) ? 'done' : null);
-    return { done: done.done || 0, next: plan.next || 0, later: plan.later || 0, roadmap };
+    return { done: done.done || 0, next: plan.next || 0, later: plan.later || 0, roadmap, changelog: log };
   }
   function renderDev(el, s, repo) {
     // same markup as details() in build.py
@@ -770,7 +771,7 @@
     return data;
   }
 
-  const devStates = cached('rj-dev-2', 3600 * 1000,
+  const devStates = cached('rj-dev-3', 3600 * 1000,
     [...document.querySelectorAll('.card[data-repo]')].map(c => c.dataset.repo), devState);
   (async () => {
     const cards = [...document.querySelectorAll('.card[data-repo]')];
@@ -781,54 +782,83 @@
     }
   })();
 
-  // Roadmap window: the text already read for the counts, shown without leaving the page.
-  // The label is a real link to GitHub: modified clicks and no JavaScript go there.
+  // Roadmap and changelog window: the texts already read for the counts, shown without leaving
+  // the page. The links are real links to GitHub: modified clicks and no JavaScript go there.
   const roadmapBox = document.getElementById('roadmap');
-  function roadmapNodes(text) {
-    // the format of standard §4.3: `## Next` / `## Later`, `### ` groups, `- ` items, `code`;
-    // text goes in as text nodes, never as HTML
+  const VIEWS = {
+    roadmap: { file: 'ROADMAP.md', label: 'Roadmap', other: 'changelog' },
+    changelog: { file: 'CHANGELOG.md', label: 'Changelog', other: 'roadmap' },
+  };
+  function inline(el, s) {
+    // `code`, [text](https link), **bold**, *italic* or _italic_; everything goes in as text nodes, never as HTML
+    const re = /`([^`]+)`|\[([^\[\]]+)\]\((https:\/\/[^\s()]+)\)|\*\*(.+?)\*\*|\*([^\s*](?:[^*]*[^\s*])?)\*|(?<!\w)_([^\s_](?:[^_]*[^\s_])?)_(?!\w)/g;
+    let at = 0;
+    for (const m of s.matchAll(re)) {
+      el.append(s.slice(at, m.index));
+      at = m.index + m[0].length;
+      const child = document.createElement(m[1] ? 'code' : m[2] ? 'a' : m[4] ? 'strong' : 'em');
+      if (m[1]) child.textContent = m[1];
+      else inline(child, m[2] || m[4] || m[5] || m[6]);
+      if (m[3]) child.href = m[3];
+      el.append(child);
+    }
+    el.append(s.slice(at));
+    return el;
+  }
+  function docNodes(text) {
+    // the Markdown of roadmaps and changelogs (standard §4.1, §4.3): `## `, `### `, paragraphs,
+    // lists nested by indentation
     const out = [];
-    const add = (tag, s, parent) => {
-      const el = document.createElement(tag);
-      s.split(/`([^`]+)`/).forEach((part, i) => {
-        if (i % 2) el.append(Object.assign(document.createElement('code'), { textContent: part }));
-        else if (part) el.append(part);
-      });
-      parent ? parent.append(el) : out.push(el);
-      return el;
-    };
-    let list = null, item = null, inSection = false;
+    const block = (tag, s) => out.push(inline(document.createElement(tag), s));
+    let lists = [], item = null;   // open lists, outermost first: { indent, ul }
     for (const line of text.split(/\r\n|\r|\n/)) {
-      if (line.startsWith('# ')) continue;
-      if (line.startsWith('## ')) { add('h3', line.slice(3).trim()); list = item = null; inSection = true; }
-      else if (line.startsWith('### ')) { add('h4', line.slice(4).trim()); list = item = null; }
-      else if (/^[-*] /.test(line)) {
-        if (!list) { list = document.createElement('ul'); out.push(list); }
-        item = add('li', line.slice(2).trim(), list);
+      const bullet = line.match(/^(\s*)[-*] (.*)$/), heading = line.match(/^(#+) (.*)$/);
+      if (heading) {
+        lists = []; item = null;
+        const title = heading[2].trim().replace(/^\[(\w+)\]$/, '$1');   // [Unreleased]
+        if (heading[1].length > 1) block(heading[1].length === 2 ? 'h3' : 'h4', title);
+      } else if (bullet) {
+        const indent = bullet[1].length;
+        while (lists.length > 1 && indent < lists[lists.length - 1].indent) lists.pop();
+        const last = lists[lists.length - 1];
+        if (!last || (indent > last.indent && last.ul.lastElementChild)) {
+          const ul = document.createElement('ul');
+          if (last) last.ul.lastElementChild.append(ul); else out.push(ul);
+          lists.push({ indent, ul });
+        }
+        item = inline(document.createElement('li'), bullet[2].trim());
+        lists[lists.length - 1].ul.append(item);
       } else if (!line.trim()) item = null;
-      else if (item) item.append(' ' + line.trim());
-      else if (!inSection) add('p', line.trim());
+      else if (/^-{3,}\s*$/.test(line)) { lists = []; item = null; }
+      else if (item) inline(item, ' ' + line.trim());
+      else { lists = []; block('p', line.trim()); }
     }
     return out;
   }
-  document.addEventListener('click', async e => {
-    const link = e.target.closest('a[data-roadmap]');
+  async function showDoc(repo, name, view) {
+    const v = VIEWS[view], body = document.getElementById('rm-body');
+    const url = file => `https://github.com/Rjoande/${repo}/blob/HEAD/${file}`;
+    const note = s => body.replaceChildren(Object.assign(document.createElement('p'), { textContent: s }));
+    document.getElementById('rm-title').textContent = `${name} ${v.label.toLowerCase()}`;
+    document.getElementById('rm-github').href = url(v.file);
+    Object.assign(document.getElementById('rm-other'),
+      { textContent: VIEWS[v.other].label, href: url(VIEWS[v.other].file) });
+    Object.assign(roadmapBox.dataset, { repo, name, view });
+    note('Loading…');
+    if (!roadmapBox.open) roadmapBox.showModal();
+    const s = (await devStates)[repo];
+    if (roadmapBox.dataset.repo !== repo || roadmapBox.dataset.view !== view) return;   // changed meanwhile
+    if (s && s[view]) body.replaceChildren(...docNodes(s[view]));
+    else note(`The ${v.label.toLowerCase()} could not be loaded here: it is on GitHub.`);
+    body.scrollTop = 0;
+  }
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[data-roadmap], #rm-other');
     if (!link || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    const card = link.closest('.card'), repo = card.dataset.repo;
-    const body = document.getElementById('rm-body');
-    const note = s => body.replaceChildren(Object.assign(document.createElement('p'), { textContent: s }));
-    document.getElementById('rm-title').textContent = card.querySelector('h3').textContent + ' roadmap';
-    document.getElementById('rm-github').href = link.href;
-    document.getElementById('rm-changelog').href = link.href.replace('ROADMAP.md', 'CHANGELOG.md');
-    note('Loading…');
-    roadmapBox.dataset.repo = repo;
-    roadmapBox.showModal();
-    const s = (await devStates)[repo];
-    if (roadmapBox.dataset.repo !== repo) return;   // another roadmap was opened meanwhile
-    if (s && s.roadmap) body.replaceChildren(...roadmapNodes(s.roadmap));
-    else note('The roadmap could not be loaded here: it is on GitHub.');
-    body.scrollTop = 0;
+    const card = link.closest('.card'), now = roadmapBox.dataset;
+    if (card) showDoc(card.dataset.repo, card.querySelector('h3').textContent, 'roadmap');
+    else showDoc(now.repo, now.name, VIEWS[now.view].other);
   });
   document.getElementById('rm-close').addEventListener('click', () => roadmapBox.close());
   roadmapBox.addEventListener('click', e => { if (e.target === roadmapBox) roadmapBox.close(); });

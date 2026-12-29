@@ -77,9 +77,13 @@ Le etichette *Active development* e *More planned* aprono la **roadmap in una
 finestra** della pagina (decisione dell'utente del 2026-12-27), con il testo già
 letto per i conteggi: nessuna richiesta in più. L'etichetta è un link vero a
 `ROADMAP.md` su GitHub (branch principale), usato senza JavaScript o con
-Ctrl+clic; *Feature-complete* non è un link. La finestra capisce solo il formato
-dello standard §4.3 (`##`, `###`, elenchi a un livello, `codice`): link e
-grassetti in Markdown vi comparirebbero come testo grezzo. Nessun link "Roadmap" nella riga in fondo
+Ctrl+clic; *Feature-complete* non è un link. Dalla roadmap il link **Changelog**
+passa al changelog **nella stessa finestra**, e da lì **Roadmap** riporta
+indietro (decisione dell'utente del 2026-12-29); *View on GitHub* apre su
+GitHub il file che si sta leggendo. Il changelog è quello di `dev`, quindi
+può cominciare con *Unreleased*. La finestra capisce `##`, `###`, paragrafi,
+elenchi annidati, `codice`, grassetto, corsivo e link `https`; il resto del
+Markdown (tabelle, immagini, HTML) comparirebbe come testo grezzo. Nessun link "Roadmap" nella riga in fondo
 alla scheda: è già piena.
 Restano legati alla build solo le etichette di contenuto, che cambiano con
 una release, e le mod tolte da CKAN.
